@@ -58,7 +58,7 @@ export const seed = async ({
     }),
     payload.updateGlobal({
       slug: 'footer',
-      data: { columns: [] },
+      data: { legalLinks: [] },
       depth: 0,
       context: { disableRevalidate: true },
     }),
@@ -413,48 +413,14 @@ export const seed = async ({
         disableRevalidate: true,
       },
       data: {
-        headline: 'Anti-manipulation, not anti-internet.',
-        subhead:
-          'Field notes on attention, on sovereignty, on the choices built into things that were built to feel chosen.',
-        missionLine:
-          'A study of the gap between mind and model — and what it costs us to close it.',
-        signatureLine: 'We go where the patient is.',
-        copyrightText: '© 2026 Rethink the Machine',
+        topLeft: '( RTM ) Rethink the Machine',
+        topCenter: 'Anti-manipulation, not anti-internet.',
+        topRight: 'Est. 2026',
+        wordmark: 'Rethink the machine',
         disclosure:
-          "No dark patterns on this site: disclosure always, no synthetic anything undeclared, no guilt at your exit. You can leave whenever you want. That's the point.",
-        columns: [
-          {
-            heading: 'Navigate',
-            links: [
-              { link: { type: 'custom', label: 'Home', url: '/' } },
-              { link: { type: 'custom', label: 'Our thesis', url: '/#our-thesis' } },
-              { link: { type: 'custom', label: 'Field notes', url: '/posts' } },
-            ],
-          },
-          {
-            heading: 'Inquiry',
-            links: [
-              { link: { type: 'custom', label: 'About', url: '#about' } },
-              { link: { type: 'custom', label: 'Method', url: '#method' } },
-              {
-                link: {
-                  type: 'reference',
-                  label: 'Contact',
-                  reference: { relationTo: 'pages', value: contactPage.id },
-                },
-              },
-              { link: { type: 'custom', label: 'Press', url: '#press' } },
-            ],
-          },
-          {
-            heading: 'Elsewhere',
-            links: [
-              { link: { type: 'custom', label: 'Notes by email', url: '#newsletter' } },
-              { link: { type: 'custom', label: 'TikTok', url: '#tiktok' } },
-              { link: { type: 'custom', label: 'RSS', url: '/posts-sitemap.xml' } },
-            ],
-          },
-        ],
+          "Disclosure always, it's an independent critique, no guilt if you exit. You can leave whenever you want. That's the point.",
+        copyrightText: '© 2026 Rethink the Machine',
+        padSignature: 'Built on carbon',
         legalLinks: [
           { link: { type: 'custom', label: 'Privacy', url: '/privacy' } },
           { link: { type: 'custom', label: 'Terms', url: '/terms' } },

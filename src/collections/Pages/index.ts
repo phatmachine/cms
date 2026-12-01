@@ -20,6 +20,13 @@ import { StatsShelf } from '../../blocks/StatsShelf/config'
 import { Testimonial } from '../../blocks/Testimonial/config'
 import { Thesis } from '../../blocks/Thesis/config'
 import { WhySwitch } from '../../blocks/WhySwitch/config'
+import { DisciplineTiles } from '../../blocks/DisciplineTiles/config'
+import { FeatureCard } from '../../blocks/FeatureCard/config'
+import { Newsletter } from '../../blocks/Newsletter/config'
+import { Reel } from '../../blocks/Reel/config'
+import { StatementBanner } from '../../blocks/StatementBanner/config'
+import { StudyCards } from '../../blocks/StudyCards/config'
+import { TwoUpCards } from '../../blocks/TwoUpCards/config'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
@@ -104,6 +111,14 @@ export const Pages: CollectionConfig<'pages'> = {
                 ProtocolCTA,
                 Narrative,
                 ProjectRow,
+                // Colourway homepage sections
+                StatementBanner,
+                DisciplineTiles,
+                Reel,
+                FeatureCard,
+                StudyCards,
+                TwoUpCards,
+                Newsletter,
               ],
               required: true,
               admin: {

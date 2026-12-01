@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 import { link } from '@/fields/link'
 import { linkGroup } from '@/fields/linkGroup'
+import { optionalLink } from '@/fields/optionalLink'
 import { revalidateHeader } from './hooks/revalidateHeader'
 
 export const Header: GlobalConfig = {
@@ -10,12 +11,13 @@ export const Header: GlobalConfig = {
     read: () => true,
   },
   admin: {
-    description: 'Wordmark and the "Index" menu that slides in from the nav button.',
+    description:
+      'The fixed three-column nav: wordmark left, index links centred, one link on the right. On phones the index links move into a menu that slides in from the right.',
   },
   fields: [
     {
       name: 'navItems',
-      label: 'Index links',
+      label: 'Index links (centre of the nav)',
       type: 'array',
       fields: [
         link({
@@ -38,6 +40,14 @@ export const Header: GlobalConfig = {
         },
       },
     },
+    // Optional: a plain link() would make its label/URL required, blocking
+    // every header save (and the seed) until someone invents a CTA.
+    ...optionalLink({
+      name: 'ctaLink',
+      label: 'Add a right-hand link',
+      description:
+        'Top right of the nav, e.g. "Inquiry ( 0 )" to Contact. On phones it moves into the slide-in menu.',
+    }),
     linkGroup({
       appearances: false,
       overrides: {

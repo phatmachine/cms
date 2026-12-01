@@ -5,7 +5,7 @@ import type { PayloadAdminBarProps, PayloadMeUser } from '@payloadcms/admin-bar'
 import { cn } from '@/utilities/ui'
 import { useSelectedLayoutSegments } from 'next/navigation'
 import { PayloadAdminBar } from '@payloadcms/admin-bar'
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 // Note: './index.scss' is intentionally not imported here — it pulls in
@@ -49,12 +49,33 @@ export const AdminBar: React.FC<{
     setShow(Boolean(user?.id))
   }, [])
 
+  // The site nav is `position: fixed` at the top, so the bar sticks above it
+  // and publishes its height as --admin-bar-height for the nav to sit below.
+  const barRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const root = document.documentElement
+    const el = barRef.current
+    if (!show || !el) {
+      root.style.removeProperty('--admin-bar-height')
+      return
+    }
+    const update = () => root.style.setProperty('--admin-bar-height', `${el.offsetHeight}px`)
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--admin-bar-height')
+    }
+  }, [show])
+
   return (
     <div
-      className={cn(baseClass, 'py-2 bg-black text-white', {
+      className={cn(baseClass, 'sticky top-0 z-[10002] py-2 bg-black text-white', {
         block: show,
         hidden: !show,
       })}
+      ref={barRef}
     >
       <div className="container">
         <PayloadAdminBar

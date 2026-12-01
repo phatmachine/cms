@@ -2,6 +2,7 @@ import React from 'react'
 
 import type { Page } from '@/payload-types'
 
+import { ColourwayHero } from '@/heros/Colourway'
 import { HighImpactHero } from '@/heros/HighImpact'
 import { LowImpactHero } from '@/heros/LowImpact'
 import { MediumImpactHero } from '@/heros/MediumImpact'
@@ -10,6 +11,7 @@ import { PaperHero } from '@/heros/PaperHero'
 import { SignalCarouselHero } from '@/heros/SignalCarousel'
 
 const heroes = {
+  colourway: ColourwayHero,
   highImpact: HighImpactHero,
   lowImpact: LowImpactHero,
   mediumImpact: MediumImpactHero,

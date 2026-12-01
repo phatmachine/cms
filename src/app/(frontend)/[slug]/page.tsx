@@ -66,8 +66,13 @@ export default async function Page({ params: paramsPromise }: Args) {
 
   const { hero, layout } = page
 
+  // The colourway homepage sits on the dotted K.O. II grey (`.cw-page` sets it
+  // on the body), with sections that end flush against the footer (the
+  // newsletter card carries the last 12px).
+  const colourway = hero?.type === 'colourway'
+
   return (
-    <article className="pt-16 pb-24">
+    <article className={colourway ? 'cw-page pt-16 text-cw-ink' : 'pt-16 pb-24'}>
       <PageClient />
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />

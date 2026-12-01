@@ -20,6 +20,9 @@ type SubjectProps = {
 export const Subject: React.FC<SubjectProps> = ({ subject }) => {
   const { label, logoWidth, specs, statement } = subject
   const logo = typeof subject.logo === 'object' ? subject.logo : null
+  // 160 was the old default: posts saved before the 300px change still store
+  // it, and a stored value beats the fallback — so treat it as "default".
+  const width = !logoWidth || logoWidth === 160 ? 300 : logoWidth
 
   return (
     <section
@@ -38,7 +41,7 @@ export const Subject: React.FC<SubjectProps> = ({ subject }) => {
             <img
               alt={logo.alt || ''}
               src={logo.url}
-              style={{ width: logoWidth || 300, maxWidth: '100%', height: 'auto' }}
+              style={{ width, maxWidth: '100%', height: 'auto' }}
             />
           </Reveal>
         )}

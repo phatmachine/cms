@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react'
 
 import type { Footer as FooterType } from '@/payload-types'
 
-import { CMSLink } from '@/components/Link'
+import { CMSLink, resolveHref } from '@/components/Link'
 
 type FooterClientProps = {
   data: FooterType | null
@@ -409,6 +409,17 @@ export const FooterClient: React.FC<FooterClientProps> = ({ data }) => {
 
   const words = (wordmark || 'Rethink the machine').trim().split(/\s+/)
 
+  // Legal links that lead somewhere: a URL, or a published page/post. A link
+  // to a draft (never-published) page would 404 for visitors, and one whose
+  // page was deleted has no href, so both are left out.
+  const legal = (legalLinks || []).filter(({ link }) => {
+    const target = link?.type === 'reference' ? link.reference?.value : null
+    if (target && typeof target === 'object' && '_status' in target) {
+      if (target._status !== 'published') return false
+    }
+    return Boolean(link?.label && resolveHref(link))
+  })
+
   const toTop = (e: React.MouseEvent) => {
     e.preventDefault()
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
@@ -464,9 +475,12 @@ export const FooterClient: React.FC<FooterClientProps> = ({ data }) => {
             <span className="text-right">{topRight}</span>
           </div>
 
-          {legalLinks && legalLinks.length > 0 && (
-            <nav aria-label="Legal" className="cw-m flex justify-end gap-5 px-5 pt-4 text-cw-footer-meta">
-              {legalLinks.map(({ link }, i) => (
+          {legal.length > 0 && (
+            <nav
+              aria-label="Legal"
+              className="cw-m flex flex-wrap justify-end gap-x-5 gap-y-2 px-5 pt-4 text-cw-footer-meta"
+            >
+              {legal.map(({ link }, i) => (
                 <CMSLink appearance="inline" className={linkClass} key={i} {...link} />
               ))}
             </nav>

@@ -17,7 +17,7 @@ export const PostsPage: GlobalConfig = {
       label: 'Background image or video',
       admin: {
         description:
-          'An image, or an MP4 video (plays muted on a loop). Empty = the site default (/api/media/file/hdr-generic.jpg).',
+          'Optional. An image, or an MP4 video (plays muted on a loop). Empty = the homepage background (dotted warm grey, no image).',
       },
       filterOptions: {
         or: [{ mimeType: { contains: 'image/' } }, { mimeType: { contains: 'video/mp4' } }],
@@ -28,6 +28,9 @@ export const PostsPage: GlobalConfig = {
       type: 'number',
       label: 'Background opacity (%)',
       defaultValue: 50,
+      admin: {
+        description: 'Only used when a background image or video is set.',
+      },
       min: 0,
       max: 100,
     },

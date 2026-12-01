@@ -3315,7 +3315,7 @@ export interface Footer {
   copyrightText?: string | null;
   padSignature?: string | null;
   /**
-   * Small mono links under the top row, right-aligned.
+   * Small mono links under the top row, right-aligned, e.g. Privacy and Terms. Link to a page in Payload or type a URL. Links to a page that is not published yet are hidden until it is.
    */
   legalLinks?:
     | {
@@ -3349,9 +3349,12 @@ export interface Footer {
 export interface PostsPage {
   id: string;
   /**
-   * An image, or an MP4 video (plays muted on a loop). Empty = the site default (/api/media/file/hdr-generic.jpg).
+   * Optional. An image, or an MP4 video (plays muted on a loop). Empty = the homepage background (dotted warm grey, no image).
    */
   backgroundMedia?: (string | null) | Media;
+  /**
+   * Only used when a background image or video is set.
+   */
   backgroundOpacity?: number | null;
   updatedAt?: string | null;
   createdAt?: string | null;

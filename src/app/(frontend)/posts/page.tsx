@@ -1,7 +1,7 @@
 import type { Metadata } from 'next/types'
 
 import { Media } from '@/components/Media'
-import { DEFAULT_POST_IMAGE } from '@/utilities/defaultPostImage'
+import { cn } from '@/utilities/ui'
 import { CategoryFilters } from '@/components/CategoryFilters'
 import { CollectionArchive } from '@/components/CollectionArchive'
 import { PageRange } from '@/components/PageRange'
@@ -22,12 +22,14 @@ export default async function Page({ searchParams }: Args) {
   const { category: categorySlug } = await searchParams
   const payload = await getPayload({ config: configPromise })
 
-  // Background is managed in Payload: Globals > Posts Page.
+  // Background is managed in Payload: Globals > Posts Page. With no image or
+  // video set, the page uses the homepage's dotted warm-grey ground
+  // (`.cw-page`, see globals.css) rather than a default photo.
   const settings = await payload.findGlobal({ slug: 'postsPage', depth: 1 })
   const bg =
     settings.backgroundMedia && typeof settings.backgroundMedia === 'object'
       ? settings.backgroundMedia
-      : DEFAULT_POST_IMAGE
+      : null
   const bgOpacity = (settings.backgroundOpacity ?? 50) / 100
 
   // Filter options: only categories that at least one visible post uses.
@@ -68,17 +70,24 @@ export default async function Page({ searchParams }: Args) {
   })
 
   return (
-    <div className="relative isolate pt-24 pb-24">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{ opacity: bgOpacity }}
-      >
-        <Media fill imgClassName="object-cover" resource={bg} />
-      </div>
+    <div className={cn('relative isolate pt-24 pb-24', !bg && 'cw-page')}>
+      {bg && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{ opacity: bgOpacity }}
+        >
+          <Media fill imgClassName="object-cover" resource={bg} />
+        </div>
+      )}
       <PageClient />
       <div className="container mb-10">
-        <h1 className="m-0 font-rtm-display text-[12vw] leading-[0.85] font-black tracking-[-0.05em] text-white uppercase max-sm:text-[16vw]">
+        <h1
+          className={cn(
+            'm-0 font-rtm-display text-[12vw] leading-[0.85] font-black tracking-[-0.05em] uppercase max-sm:text-[16vw]',
+            bg ? 'text-white' : 'text-cw-ink',
+          )}
+        >
           The Pushback
         </h1>
       </div>

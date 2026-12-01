@@ -2,7 +2,7 @@ import React from 'react'
 
 import type { DisciplineTilesBlock as Props, Media as MediaType } from '@/payload-types'
 
-import { CMSLink } from '@/components/Link'
+import { CMSLink, resolveHref } from '@/components/Link'
 import { Media } from '@/components/Media'
 import { cn } from '@/utilities/ui'
 
@@ -91,7 +91,8 @@ export const DisciplineTilesBlock: React.FC<Props> = ({ countLabel, heading, til
 
           const className = cn('cw-card cw-tile block aspect-[3/4] no-underline', toneClass[tone])
 
-          return tile.enableLink && tile.link ? (
+          // A tile whose link can't resolve still renders, just without the link.
+          return tile.enableLink && resolveHref(tile.link) ? (
             <CMSLink key={i} {...tile.link} appearance="inline" className={className} label={null}>
               {inner}
             </CMSLink>

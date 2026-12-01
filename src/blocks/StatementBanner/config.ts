@@ -46,8 +46,10 @@ export const StatementBanner: Block = {
       name: 'anchorId',
       type: 'text',
       label: 'Anchor id',
-      defaultValue: 'our-thesis',
-      admin: { description: 'Lets the nav link to this section, e.g. /#our-thesis.' },
+      admin: {
+        description:
+          'Optional. Lets the nav link to this section, e.g. "our-thesis" for /#our-thesis. Must be unique on the page.',
+      },
     },
   ],
 }

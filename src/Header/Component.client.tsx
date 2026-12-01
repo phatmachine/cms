@@ -52,13 +52,13 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
   }, [menuOpen])
 
   const navItems = data?.navItems || []
-  const cta = data?.ctaLink
+  const cta = data?.enableCtaLink ? data.ctaLink : undefined
 
   return (
     <>
       <nav
         aria-label="Main"
-        className="cw-scope fixed top-0 left-0 z-[10001] grid w-full grid-cols-3 items-center px-8 py-[22px] max-sm:grid-cols-[1fr_auto] max-sm:px-5 max-sm:py-4 font-rtm-mono-label text-[10px] uppercase tracking-[0.15em] text-cw-paper mix-blend-difference"
+        className="cw-scope fixed top-[var(--admin-bar-height,0px)] left-0 z-[10001] grid w-full grid-cols-3 items-center px-8 py-[22px] max-sm:grid-cols-[1fr_auto] max-sm:px-5 max-sm:py-4 font-rtm-mono-label text-[10px] uppercase tracking-[0.15em] text-cw-paper mix-blend-difference"
       >
         <Link className={cn(navLinkClass, 'justify-self-start whitespace-nowrap')} href="/">
           [ Rethink the Machine ]

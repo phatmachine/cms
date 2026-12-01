@@ -1577,7 +1577,7 @@ export interface StatementBannerBlock {
     label: string;
   };
   /**
-   * Lets the nav link to this section, e.g. /#our-thesis.
+   * Optional. Lets the nav link to this section, e.g. "our-thesis" for /#our-thesis. Must be unique on the page.
    */
   anchorId?: string | null;
   id?: string | null;
@@ -3245,9 +3245,10 @@ export interface Header {
       }[]
     | null;
   /**
-   * Top right of the nav, e.g. "Contact". On phones it moves into the slide-in menu.
+   * Top right of the nav, e.g. "Inquiry ( 0 )" to Contact. On phones it moves into the slide-in menu.
    */
-  ctaLink: {
+  enableCtaLink?: boolean | null;
+  ctaLink?: {
     type?: ('reference' | 'custom') | null;
     newTab?: boolean | null;
     reference?:
@@ -3375,6 +3376,7 @@ export interface HeaderSelect<T extends boolean = true> {
         meta?: T;
         id?: T;
       };
+  enableCtaLink?: T;
   ctaLink?:
     | T
     | {

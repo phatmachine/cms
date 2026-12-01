@@ -133,6 +133,14 @@ function startSignal(box: HTMLElement): (() => void) | null {
     (entries) => {
       const r = entries[0]?.intersectionRatio ?? 0
       visible = r > 0
+      if (!visible) {
+        // Left mid-sequence: drop it, or the next glimpse shows a frozen,
+        // distorted frame until the footer passes 30% again.
+        seqStart = null
+        if (raf != null) cancelAnimationFrame(raf)
+        raf = null
+        clear()
+      }
       if (r < 0.04) armed = true
       if (armed && r >= 0.3) {
         armed = false
@@ -483,6 +491,7 @@ export const FooterClient: React.FC<FooterClientProps> = ({ data }) => {
 
         <div className="flex h-[50px] gap-1.5 [touch-action:pan-y]" ref={padsRef}>
           <button
+            aria-label={copyrightText ? undefined : 'Sound pad'}
             className="cw-fb bg-cw-pad text-cw-pad-fg"
             data-g="6"
             data-voice="kick"
@@ -510,6 +519,7 @@ export const FooterClient: React.FC<FooterClientProps> = ({ data }) => {
             type="button"
           />
           <button
+            aria-label={padSignature ? undefined : 'Sound pad'}
             className="cw-fb justify-end bg-cw-pad-ink text-cw-footer"
             data-g="3"
             data-voice="snare"

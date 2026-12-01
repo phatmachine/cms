@@ -22,6 +22,24 @@ type CMSLinkType = {
   url?: string | null
 }
 
+/**
+ * The href a CMS link resolves to, or undefined when it can't be built (e.g. a
+ * reference to a doc that was deleted, unpublished or not populated). Lets
+ * callers that use CMSLink as a card container fall back to a plain element.
+ */
+export const resolveHref = (
+  link?: Pick<CMSLinkType, 'reference' | 'type' | 'url'> | null,
+): string | undefined => {
+  if (!link) return undefined
+  const { type, reference, url } = link
+  if (type === 'reference') {
+    return typeof reference?.value === 'object' && reference.value.slug
+      ? `${reference.relationTo !== 'pages' ? `/${reference.relationTo}` : ''}/${reference.value.slug}`
+      : undefined
+  }
+  return url || undefined
+}
+
 export const CMSLink: React.FC<CMSLinkType> = (props) => {
   const {
     type,
@@ -39,9 +57,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
 
   const href =
     type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
-      ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
-          reference.value.slug
-        }`
+      ? resolveHref({ type, reference })
       : url
 
   if (!href) return null

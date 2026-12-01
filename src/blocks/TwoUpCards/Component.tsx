@@ -2,7 +2,7 @@ import React from 'react'
 
 import type { TwoUpCardsBlock as Props } from '@/payload-types'
 
-import { CMSLink } from '@/components/Link'
+import { CMSLink, resolveHref } from '@/components/Link'
 import { cn } from '@/utilities/ui'
 
 import { asTone, lines, toneClass, tonePill } from '../DisciplineTiles/tones'
@@ -29,17 +29,14 @@ export const TwoUpCardsBlock: React.FC<Props> = ({ cards, heading, intro }) => {
       <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
         {cards.map((card, i) => {
           const tone = asTone(card.tone)
-          return (
-            <CMSLink
-              key={i}
-              {...card.link}
-              appearance="inline"
-              className={cn(
-                'cw-card flex min-h-[460px] flex-col justify-between p-8 no-underline max-sm:p-6',
-                toneClass[tone],
-              )}
-              label={null}
-            >
+          const className = cn(
+            'cw-card flex min-h-[460px] flex-col justify-between p-8 no-underline max-sm:p-6',
+            toneClass[tone],
+          )
+          // A card whose link can't resolve (e.g. its page was unpublished)
+          // still renders, just without the link.
+          const inner = (
+            <>
               <div className="cw-m flex justify-between">
                 <span>{card.metaLeft}</span>
                 <span>{card.metaRight}</span>
@@ -60,7 +57,16 @@ export const TwoUpCardsBlock: React.FC<Props> = ({ cards, heading, intro }) => {
                   <span className={cn('cw-pill', tonePill[tone])}>{card.buttonLabel}</span>
                 )}
               </div>
+            </>
+          )
+          return resolveHref(card.link) ? (
+            <CMSLink key={i} {...card.link} appearance="inline" className={className} label={null}>
+              {inner}
             </CMSLink>
+          ) : (
+            <div className={className} key={i}>
+              {inner}
+            </div>
           )
         })}
       </div>

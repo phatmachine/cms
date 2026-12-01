@@ -64,7 +64,15 @@ export const ReelClient: React.FC<ReelClientProps> = ({ description, label, post
     const v = videoRef.current
     if (!v) return
     v.muted = true
-    v.play().catch(() => {})
+    // Metadata and playback can start before hydration attaches the handlers,
+    // so read the current state instead of waiting for events.
+    if (v.readyState >= 1 && v.duration) setDur(v.duration)
+    setPlaying(!v.paused)
+    // Autoplay from here rather than the `autoPlay` attribute, so reduced
+    // motion can leave the reel paused until the reader presses Play.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.play().catch(() => {})
+    }
   }, [])
 
   const toggle = () => {
@@ -101,7 +109,6 @@ export const ReelClient: React.FC<ReelClientProps> = ({ description, label, post
         >
           <video
             aria-label={description || undefined}
-            autoPlay
             className="absolute inset-0 h-full w-full object-cover [filter:sepia(0.3)_contrast(1.05)_brightness(0.9)]"
             loop
             muted

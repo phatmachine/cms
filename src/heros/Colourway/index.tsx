@@ -23,16 +23,16 @@ export const ColourwayHero: React.FC<Page['hero']> = ({
   colourwaySettings,
   eyebrow,
   links,
-  media,
   richText,
 }) => {
   const video =
     colourwaySettings?.backgroundType === 'video' && isMediaObject(colourwaySettings.video)
       ? colourwaySettings.video
       : null
-  const image = !video
-    ? [colourwaySettings?.image, media].find(isMediaObject) || null
-    : null
+  // Only the Colourway image field: the hero's generic `media` field is hidden
+  // for this type, so falling back to it would show a photo editors can't change.
+  const image =
+    !video && isMediaObject(colourwaySettings?.image) ? colourwaySettings.image : null
   const primary = links?.[0]?.link
 
   return (
@@ -55,7 +55,9 @@ export const ColourwayHero: React.FC<Page['hero']> = ({
 
       {richText && (
         <RichText
-          className={`relative z-[2] mt-[-2vh] w-full ${titleClass}`}
+          // No z-index here: it would create a stacking context and the h1's
+          // `difference` blend would only blend inside this empty wrapper.
+          className={`relative mt-[-2vh] w-full ${titleClass}`}
           data={richText}
           enableGutter={false}
           enableProse={false}

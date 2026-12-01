@@ -92,7 +92,8 @@ export const Footer: GlobalConfig = {
         maxRows: 4,
         admin: {
           initCollapsed: true,
-          description: 'Small mono links under the top row, right-aligned.',
+          description:
+            'Small mono links under the top row, right-aligned, e.g. Privacy and Terms. Link to a page in Payload or type a URL. Links to a page that is not published yet are hidden until it is.',
         },
       },
     }),

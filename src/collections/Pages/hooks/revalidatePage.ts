@@ -10,6 +10,12 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = ({
   req: { payload, context },
 }) => {
   if (!context.disableRevalidate) {
+    // The header and footer cache their links with the linked page populated
+    // (slug, status). Refresh them so a renamed, published or unpublished
+    // page (e.g. a Privacy page in the legal links) shows up correctly.
+    revalidateTag('global_header', 'max')
+    revalidateTag('global_footer', 'max')
+
     if (doc._status === 'published') {
       const path = doc.slug === 'home' ? '/' : `/${doc.slug}`
 
@@ -37,6 +43,8 @@ export const revalidateDelete: CollectionAfterDeleteHook<Page> = ({ doc, req: { 
     const path = doc?.slug === 'home' ? '/' : `/${doc?.slug}`
     revalidatePath(path)
     revalidateTag('pages-sitemap', 'max')
+    revalidateTag('global_header', 'max')
+    revalidateTag('global_footer', 'max')
   }
 
   return doc

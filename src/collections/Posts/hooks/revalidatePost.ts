@@ -10,6 +10,10 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = ({
   req: { payload, context },
 }) => {
   if (!context.disableRevalidate) {
+    // Header/footer links can point at posts too; refresh their cached copy.
+    revalidateTag('global_header', 'max')
+    revalidateTag('global_footer', 'max')
+
     if (doc._status === 'published') {
       const path = `/posts/${doc.slug}`
 
@@ -38,6 +42,8 @@ export const revalidateDelete: CollectionAfterDeleteHook<Post> = ({ doc, req: { 
 
     revalidatePath(path)
     revalidateTag('posts-sitemap', 'max')
+    revalidateTag('global_header', 'max')
+    revalidateTag('global_footer', 'max')
   }
 
   return doc

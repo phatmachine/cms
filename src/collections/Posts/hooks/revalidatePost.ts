@@ -11,8 +11,12 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = ({
 }) => {
   if (!context.disableRevalidate) {
     // Header/footer links can point at posts too; refresh their cached copy.
-    revalidateTag('global_header', 'max')
-    revalidateTag('global_footer', 'max')
+    // Only when a published version is involved: the admin "Create new" view
+    // saves a draft during render, where Next.js forbids revalidateTag.
+    if (doc._status === 'published' || previousDoc?._status === 'published') {
+      revalidateTag('global_header', 'max')
+      revalidateTag('global_footer', 'max')
+    }
 
     if (doc._status === 'published') {
       const path = `/posts/${doc.slug}`

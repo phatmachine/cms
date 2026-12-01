@@ -38,7 +38,7 @@ export const Subject: React.FC<SubjectProps> = ({ subject }) => {
             <img
               alt={logo.alt || ''}
               src={logo.url}
-              style={{ width: logoWidth || 160, maxWidth: '100%', height: 'auto' }}
+              style={{ width: logoWidth || 300, maxWidth: '100%', height: 'auto' }}
             />
           </Reveal>
         )}

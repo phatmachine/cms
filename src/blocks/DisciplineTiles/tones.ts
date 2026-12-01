@@ -7,7 +7,7 @@ export const toneClass: Record<Tone, string> = {
   grey: 'bg-cw-grey text-cw-ink',
   ink: 'bg-cw-ink text-cw-bg',
   teal: 'bg-cw-accent text-cw-ink',
-  yellow: 'bg-cw-yellow text-cw-ink',
+  yellow: 'bg-cw-yellow-tile text-cw-ink',
   guava: 'bg-cw-guava text-cw-ink',
   pumpkin: 'bg-cw-pumpkin text-cw-ink',
 }

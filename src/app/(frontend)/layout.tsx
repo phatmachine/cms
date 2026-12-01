@@ -18,6 +18,8 @@ import { draftMode } from 'next/headers'
 
 import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
+import { getCachedGlobal } from '@/utilities/getGlobals'
+import { parseHeadScripts } from '@/utilities/headScripts'
 import { meshedDisplay } from '@/fonts/meshedDisplay'
 
 // Italic is loaded because --font-serif now resolves to Inter, and five call
@@ -59,6 +61,11 @@ const jetbrainsMono = JetBrains_Mono({
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
 
+  // Third-party snippets (e.g. Plausible) from Header > Head scripts. Same
+  // cached global the nav uses, refreshed whenever the header is saved.
+  const header = await getCachedGlobal('header', 1)()
+  const headScripts = parseHeadScripts(header?.headScripts)
+
   return (
     <html
       className={cn(
@@ -77,6 +84,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <InitTheme />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        {headScripts.map(({ attrs, content }, i) =>
+          content ? (
+            <script
+              key={i}
+              {...attrs}
+              dangerouslySetInnerHTML={{ __html: content }}
+              suppressHydrationWarning
+            />
+          ) : (
+            <script key={i} {...attrs} />
+          ),
+        )}
       </head>
       <body>
         <Providers>

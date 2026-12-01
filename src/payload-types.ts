@@ -3287,6 +3287,10 @@ export interface Header {
       }[]
     | null;
   footerNote?: string | null;
+  /**
+   * Paste third-party snippets (e.g. analytics) exactly as the vendor gives them. Added inside <head> on every public page, not the admin. Only <script> tags and HTML comments are allowed. Scripts run in every visitor's browser: only paste code from vendors you trust.
+   */
+  headScripts?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3404,6 +3408,7 @@ export interface HeaderSelect<T extends boolean = true> {
         id?: T;
       };
   footerNote?: T;
+  headScripts?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

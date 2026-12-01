@@ -82,6 +82,8 @@
   /* Extra tile / card colours (Colour tiles, Two-up cards). */
   --cw-guava: #e89eb8;
   --cw-pumpkin: #ff7518;
+  /* Photo strength on the colour tiles (0–1). */
+  --cw-tile-image-opacity: 0.6;
   --cw-paper: #fdfcf7;
   --cw-footer: #b9bab6;
   --cw-footer-meta: #2f2f2d;

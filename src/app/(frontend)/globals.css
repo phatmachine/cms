@@ -467,11 +467,13 @@ html[data-theme='light'] {
     position: relative;
   }
 
-  /* Duotone: a greyscale photo multiplied into the tile's colour. */
+  /* Duotone: a greyscale photo multiplied into the tile's colour, faded so
+     more of the tile colour shows through (--cw-tile-image-opacity). */
   .cw-duo {
     position: absolute;
     inset: 0;
     mix-blend-mode: multiply;
+    opacity: var(--cw-tile-image-opacity);
   }
   .cw-duo img {
     width: 100%;

@@ -47,6 +47,10 @@ export const hero: Field = {
           label: 'Paper (human interface homepage)',
           value: 'paper',
         },
+        {
+          label: 'Colourway (homepage)',
+          value: 'colourway',
+        },
       ],
       required: true,
     },
@@ -54,8 +58,10 @@ export const hero: Field = {
       name: 'eyebrow',
       type: 'text',
       admin: {
-        condition: (_, { type } = {}) => type === 'nebula' || type === 'paper',
-        description: 'Small label above the headline, e.g. "Field notes on a cold intelligence".',
+        condition: (_, { type } = {}) =>
+          type === 'nebula' || type === 'paper' || type === 'colourway',
+        description:
+          'Small label above the headline, e.g. "Field notes on a cold intelligence". On the Colourway hero it sits beside the button, after a teal dot.',
       },
     },
     {
@@ -82,6 +88,8 @@ export const hero: Field = {
         admin: {
           condition: (_, { type } = {}) =>
             type !== 'signalCarousel' && type !== 'nebula' && type !== 'paper',
+          description:
+            'On the Colourway hero only the first link is used, as the light pill button bottom-left.',
         },
       },
     }),
@@ -269,6 +277,53 @@ export const hero: Field = {
           label: 'Vertical sidebar label (bottom-left, reads bottom-to-top)',
           admin: {
             description: 'e.g. "Rethink the Machine // Attention, not capture // Est. 2026"',
+          },
+        },
+      ],
+    },
+    {
+      name: 'colourwaySettings',
+      type: 'group',
+      label: 'Colourway settings',
+      admin: {
+        condition: (_, { type } = {}) => type === 'colourway',
+        description:
+          'Full-screen photo or video with the H1 from the rich text above set huge and blended "difference". Put each word of the H1 on its own line with Shift+Enter.',
+      },
+      fields: [
+        {
+          name: 'backgroundType',
+          type: 'select',
+          label: 'Background type',
+          defaultValue: 'image',
+          options: [
+            { label: 'Static image', value: 'image' },
+            { label: 'Video (loops, muted)', value: 'video' },
+          ],
+        },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          admin: {
+            condition: (_, { backgroundType } = {}) => (backgroundType || 'image') === 'image',
+          },
+        },
+        {
+          name: 'video',
+          type: 'upload',
+          relationTo: 'media',
+          admin: {
+            condition: (_, { backgroundType } = {}) => backgroundType === 'video',
+            description: 'MP4 or WebM. Plays muted and looped.',
+          },
+        },
+        {
+          name: 'metaLine',
+          type: 'textarea',
+          label: 'Meta (bottom-right, mono)',
+          admin: {
+            description: 'One or two short lines, e.g. "Est. 2026 / Attention & Sovereignty". Hidden on phones.',
           },
         },
       ],

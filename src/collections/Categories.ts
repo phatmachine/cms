@@ -24,5 +24,22 @@ export const Categories: CollectionConfig = {
     slugField({
       position: undefined,
     }),
+    {
+      name: 'colour',
+      type: 'select',
+      label: 'Dot colour',
+      options: [
+        { label: 'Blue', value: 'blue' },
+        { label: 'Grey', value: 'grey' },
+        { label: 'Teal', value: 'teal' },
+        { label: 'Yellow', value: 'yellow' },
+        { label: 'Ink (black)', value: 'ink' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description:
+          'The coloured dot beside this category on the homepage post cards. Left empty, cards cycle blue, grey and teal.',
+      },
+    },
   ],
 }

@@ -8,6 +8,7 @@ import { CMSLink } from '@/components/Link'
 import { cn } from '@/utilities/ui'
 
 type MenuPanelProps = {
+  ctaLink?: HeaderType['ctaLink']
   footerLinks?: HeaderType['footerLinks']
   footerNote?: HeaderType['footerNote']
   isOpen: boolean
@@ -16,17 +17,20 @@ type MenuPanelProps = {
 }
 
 export const MenuPanel: React.FC<MenuPanelProps> = ({
+  ctaLink,
   footerLinks,
   footerNote,
   isOpen,
   navItems,
   onClose,
 }) => {
-  const items = navItems || []
+  // The right-hand nav link is hidden on phones, so it joins the list here.
+  const items = [...(navItems || []), ...(ctaLink?.label ? [{ link: ctaLink, meta: null }] : [])]
 
   return (
     <div
-      className="fixed inset-0 z-40 overflow-hidden pointer-events-none"
+      // Above the fixed nav (z 10001) and the grain canvas (z 9999).
+      className="fixed inset-0 z-[10002] overflow-hidden pointer-events-none"
       {...(isOpen ? {} : { 'aria-hidden': true })}
     >
       <button

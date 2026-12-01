@@ -1,96 +1,88 @@
 import type { GlobalConfig } from 'payload'
 
-import { link } from '@/fields/link'
 import { linkGroup } from '@/fields/linkGroup'
 import { revalidateFooter } from './hooks/revalidateFooter'
 
+/**
+ * The colourway footer (design canvas FieldUnit.dc.html, "K.O. II"): a
+ * full-height grey panel with a three-part mono top row, the
+ * giant wordmark beside the disclosure, and a row of four spring "pads" that
+ * play a short synth hit when pressed.
+ */
 export const Footer: GlobalConfig = {
   slug: 'footer',
   access: {
     read: () => true,
   },
   admin: {
-    description: 'The dark "Ember" footer shown at the bottom of every page.',
+    description:
+      'The grey full-height footer on every page: mono top row, giant wordmark and disclosure, and four sound pads.',
   },
   fields: [
     {
-      name: 'headline',
-      type: 'textarea',
-      defaultValue: 'Anti-manipulation, not anti-internet.',
-      label: 'Headline',
-    },
-    {
-      name: 'subhead',
-      type: 'textarea',
-      defaultValue:
-        'Field notes on attention, on sovereignty, on the choices built into things that were built to feel chosen.',
-      label: 'Subhead',
-    },
-    {
-      name: 'missionLine',
-      type: 'textarea',
-      defaultValue:
-        'A study of the gap between mind and model — and what it costs us to close it.',
-      label: 'Mission line',
-      admin: {
-        description: 'Short line under the wordmark, in the brand column.',
-      },
-    },
-    {
-      name: 'signatureLine',
-      type: 'text',
-      defaultValue: 'We go where the patient is.',
-      label: 'Signature line',
-      admin: {
-        description: 'Accent line under the mission line (rendered in gold).',
-      },
-    },
-    {
-      name: 'columns',
-      type: 'array',
-      label: 'Link columns',
-      maxRows: 4,
-      admin: {
-        initCollapsed: true,
-        components: {
-          RowLabel: '@/Footer/RowLabel#ColumnRowLabel',
-        },
-      },
+      type: 'row',
       fields: [
         {
-          name: 'heading',
+          name: 'topLeft',
           type: 'text',
-          required: true,
+          label: 'Top row: left',
+          defaultValue: '( RTM ) Rethink the Machine',
+          admin: { width: '33%' },
         },
         {
-          name: 'links',
-          type: 'array',
-          fields: [
-            link({
-              appearances: false,
-            }),
-          ],
-          admin: {
-            initCollapsed: true,
-            components: {
-              RowLabel: '@/Footer/RowLabel#RowLabel',
-            },
-          },
+          name: 'topCenter',
+          type: 'text',
+          label: 'Top row: centre',
+          defaultValue: 'Anti-manipulation, not anti-internet.',
+          admin: { width: '33%', description: 'Hidden on phones.' },
+        },
+        {
+          name: 'topRight',
+          type: 'text',
+          label: 'Top row: right',
+          defaultValue: 'Est. 2026',
+          admin: { width: '33%' },
         },
       ],
     },
     {
-      name: 'copyrightText',
+      name: 'wordmark',
       type: 'text',
-      defaultValue: '© 2026 Rethink the Machine',
-      label: 'Copyright text',
+      label: 'Wordmark',
+      defaultValue: 'Rethink the machine',
+      admin: {
+        description:
+          'Set very large, one word per line, no full stop.',
+      },
     },
     {
       name: 'disclosure',
       type: 'textarea',
       defaultValue:
-        "No dark patterns on this site: disclosure always, no synthetic anything undeclared, no guilt at your exit. You can leave whenever you want. That's the point.",
+        "Disclosure always, it's an independent critique, no guilt if you exit. You can leave whenever you want. That's the point.",
       label: 'Disclosure statement',
+      admin: {
+        description: 'The serif paragraph beside the wordmark.',
+      },
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'copyrightText',
+          type: 'text',
+          defaultValue: '© 2026 Rethink the Machine',
+          label: 'Pad 1: copyright',
+          admin: { width: '50%' },
+        },
+        {
+          name: 'padSignature',
+          type: 'text',
+          defaultValue: 'Built on carbon',
+          label: 'Pad 4: signature',
+          admin: { width: '50%' },
+        },
+      ],
     },
     linkGroup({
       appearances: false,
@@ -100,6 +92,7 @@ export const Footer: GlobalConfig = {
         maxRows: 4,
         admin: {
           initCollapsed: true,
+          description: 'Small mono links under the top row, right-aligned.',
         },
       },
     }),

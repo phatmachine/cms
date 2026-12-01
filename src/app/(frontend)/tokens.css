@@ -56,6 +56,48 @@
   --rtm-magenta: #e63eb2;
 
   /* ============================================================
+     COLOURWAY — the homepage, header and footer register, from the
+     "Rethink the Machine rebrand" design canvas (FieldUnit.dc.html).
+     Warm greys and near-black ink, one signal-teal accent, blue and
+     yellow used only as tile/dot colours. Pill buttons, 22px cards.
+     The Paper tokens above still drive every other page.
+     ============================================================ */
+  /* Page ground: K.O. II panel grey, with a fixed dot grid (see .cw-page). */
+  --cw-page: #e4e0dd;
+  --cw-page-dot: rgb(70 64 60 / 0.065);
+  /* Light paper: pill text on ink, light pills, ink-card text. */
+  --cw-bg: #f2f1ed;
+  --cw-ink: #111110;
+  --cw-ink-soft: #2a2a27;
+  --cw-text: #3d3d39;
+  --cw-body: #4a4a45;
+  --cw-muted: #55554f;
+  --cw-card: #efebe8;
+  --cw-feature: #f0eee2;
+  --cw-grey: #c9c8c1;
+  --cw-grey-dark: #8f8e86;
+  --cw-accent: #64b6bd;
+  --cw-blue: #2b6fe8;
+  --cw-yellow: #ffc21a;
+  --cw-paper: #fdfcf7;
+  --cw-footer: #b9bab6;
+  --cw-footer-meta: #2f2f2d;
+  --cw-pad: #3d3e3c;
+  --cw-pad-fg: #d9d9d5;
+  --cw-pad-ink: #141414;
+  --cw-radius-card: 22px;
+  --cw-radius-pad: 10px;
+  --cw-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Pop palette — sampled from the anthropomorphism key art (design
+     system tokens/colors.css). Reserved for inverted surfaces only. */
+  --rtm-pop-cyan: #18f0f0;
+  --rtm-pop-teal: #004860;
+  --rtm-pop-ink: #001830;
+  --rtm-pop-pink: #f048a8;
+  --rtm-pop-magenta: #f060c0;
+
+  /* ============================================================
      NEBULA RAMP — sampled top-to-bottom from the reference sky:
      cold star-field void → olive drift → brass → gold → pale
      starlight → ember dust → deep rust earth.
@@ -193,6 +235,8 @@
   --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono-label: var(--font-jetbrains-mono), ui-monospace, monospace;
   --font-meshed: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Colourway statements and pull quotes. */
+  --font-cw-serif: var(--font-plex-serif), Georgia, serif;
 
   --text-display-hero: 400 96px/0.98 var(--font-display);
   --ls-display-hero: -3px;

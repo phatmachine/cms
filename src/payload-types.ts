@@ -163,9 +163,9 @@ export interface Page {
   id: string;
   title: string;
   hero: {
-    type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact' | 'signalCarousel' | 'nebula' | 'paper';
+    type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact' | 'signalCarousel' | 'nebula' | 'paper' | 'colourway';
     /**
-     * Small label above the headline, e.g. "Field notes on a cold intelligence".
+     * Small label above the headline, e.g. "Field notes on a cold intelligence". On the Colourway hero it sits beside the button, after a teal dot.
      */
     eyebrow?: string | null;
     richText?: {
@@ -183,6 +183,9 @@ export interface Page {
       };
       [k: string]: unknown;
     } | null;
+    /**
+     * On the Colourway hero only the first link is used, as the light pill button bottom-left.
+     */
     links?:
       | {
           link: {
@@ -258,6 +261,21 @@ export interface Page {
        */
       sidebarLabel?: string | null;
     };
+    /**
+     * Full-screen photo or video with the H1 from the rich text above set huge and blended "difference". Put each word of the H1 on its own line with Shift+Enter.
+     */
+    colourwaySettings?: {
+      backgroundType?: ('image' | 'video') | null;
+      image?: (string | null) | Media;
+      /**
+       * MP4 or WebM. Plays muted and looped.
+       */
+      video?: (string | null) | Media;
+      /**
+       * One or two short lines, e.g. "Est. 2026 / Attention & Sovereignty". Hidden on phones.
+       */
+      metaLine?: string | null;
+    };
   };
   layout: (
     | CallToActionBlock
@@ -278,6 +296,13 @@ export interface Page {
     | ProtocolCTABlock
     | NarrativeBlock
     | ProjectRowBlock
+    | StatementBannerBlock
+    | DisciplineTilesBlock
+    | ReelBlock
+    | FeatureCardBlock
+    | StudyCardsBlock
+    | TwoUpCardsBlock
+    | NewsletterBlock
   )[];
   meta?: {
     title?: string | null;
@@ -706,6 +731,10 @@ export interface Category {
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * The coloured dot beside this category on the homepage post cards. Left empty, cards cycle blue, grey and teal.
+   */
+  colour?: ('blue' | 'grey' | 'teal' | 'yellow' | 'ink') | null;
   parent?: (string | null) | Category;
   breadcrumbs?:
     | {
@@ -1502,6 +1531,269 @@ export interface ProjectRowBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatementBannerBlock".
+ */
+export interface StatementBannerBlock {
+  /**
+   * Mono, above a hairline, e.g. "Our thesis ( 01 )".
+   */
+  label?: string | null;
+  /**
+   * Optional second mono line in ink, e.g. a place and date.
+   */
+  sublabel?: string | null;
+  /**
+   * One sentence. Italicise one phrase for emphasis, e.g. "glorious friction".
+   */
+  statement: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  enableLink?: boolean | null;
+  link?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+    label: string;
+  };
+  /**
+   * Lets the nav link to this section, e.g. /#our-thesis.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statementBanner';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DisciplineTilesBlock".
+ */
+export interface DisciplineTilesBlock {
+  /**
+   * Set in heavy uppercase. Use a line break to split it.
+   */
+  heading?: string | null;
+  /**
+   * Mono, top-right, e.g. "( 04 )".
+   */
+  countLabel?: string | null;
+  tiles?:
+    | {
+        /**
+         * e.g. "001"
+         */
+        number?: string | null;
+        tone: 'blue' | 'grey' | 'teal' | 'ink' | 'yellow';
+        /**
+         * Two short lines, e.g. "Exit" / "guides".
+         */
+        title: string;
+        /**
+         * Optional. Shown in greyscale, multiplied into the tile colour. Leave empty for a plain tile.
+         */
+        image?: (string | null) | Media;
+        /**
+         * Optional serif line in yellow, between the number and the title. Best on an Ink tile without an image.
+         */
+        quote?: string | null;
+        enableLink?: boolean | null;
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: string | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'disciplineTiles';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReelBlock".
+ */
+export interface ReelBlock {
+  /**
+   * MP4 or WebM. Plays muted and looped. It grows from an inset card to full screen as it scrolls in, then pins for one screen.
+   */
+  video: string | Media;
+  /**
+   * Optional still shown before the video loads.
+   */
+  poster?: (string | null) | Media;
+  label?: string | null;
+  description?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'reel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeatureCardBlock".
+ */
+export interface FeatureCardBlock {
+  backgroundType?: ('image' | 'video') | null;
+  image?: (string | null) | Media;
+  video?: (string | null) | Media;
+  /**
+   * Huge, centred, uppercase. One word per line works best.
+   */
+  title: string;
+  /**
+   * Mono label bottom-left, e.g. "Study ( Held attention )".
+   */
+  eyebrow?: string | null;
+  body?: string | null;
+  enableLink?: boolean | null;
+  link?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+    label: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'featureCard';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StudyCardsBlock".
+ */
+export interface StudyCardsBlock {
+  heading: string;
+  enableLink?: boolean | null;
+  link?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+    label: string;
+  };
+  populateBy?: ('collection' | 'selection') | null;
+  /**
+   * Optional. Only show posts in these categories.
+   */
+  categories?: (string | Category)[] | null;
+  limit?: number | null;
+  selectedDocs?: (string | Post)[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'studyCards';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TwoUpCardsBlock".
+ */
+export interface TwoUpCardsBlock {
+  heading?: string | null;
+  /**
+   * One serif line under the heading.
+   */
+  intro?: string | null;
+  cards?:
+    | {
+        tone: 'blue' | 'grey' | 'teal' | 'ink' | 'yellow';
+        metaLeft?: string | null;
+        metaRight?: string | null;
+        /**
+         * Huge uppercase. Use a line break, e.g. "The" / "Guides".
+         */
+        title: string;
+        body?: string | null;
+        buttonLabel?: string | null;
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: string | Post;
+              } | null);
+          url?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'twoUpCards';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsletterBlock".
+ */
+export interface NewsletterBlock {
+  label?: string | null;
+  heading: string;
+  body?: string | null;
+  /**
+   * The form that stores sign-ups (Forms in the sidebar). It needs an Email field named "email". With no form chosen, the email box is not shown.
+   */
+  form?: (string | null) | Form;
+  buttonLabel?: string | null;
+  successMessage?: string | null;
+  /**
+   * Small mono line under the form.
+   */
+  finePrint?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'newsletter';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1839,6 +2131,14 @@ export interface PagesSelect<T extends boolean = true> {
               metaLine?: T;
               sidebarLabel?: T;
             };
+        colourwaySettings?:
+          | T
+          | {
+              backgroundType?: T;
+              image?: T;
+              video?: T;
+              metaLine?: T;
+            };
       };
   layout?:
     | T
@@ -1861,6 +2161,13 @@ export interface PagesSelect<T extends boolean = true> {
         protocolCta?: T | ProtocolCTABlockSelect<T>;
         narrative?: T | NarrativeBlockSelect<T>;
         projectRow?: T | ProjectRowBlockSelect<T>;
+        statementBanner?: T | StatementBannerBlockSelect<T>;
+        disciplineTiles?: T | DisciplineTilesBlockSelect<T>;
+        reel?: T | ReelBlockSelect<T>;
+        featureCard?: T | FeatureCardBlockSelect<T>;
+        studyCards?: T | StudyCardsBlockSelect<T>;
+        twoUpCards?: T | TwoUpCardsBlockSelect<T>;
+        newsletter?: T | NewsletterBlockSelect<T>;
       };
   meta?:
     | T
@@ -2209,6 +2516,161 @@ export interface ProjectRowBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatementBannerBlock_select".
+ */
+export interface StatementBannerBlockSelect<T extends boolean = true> {
+  label?: T;
+  sublabel?: T;
+  statement?: T;
+  enableLink?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DisciplineTilesBlock_select".
+ */
+export interface DisciplineTilesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  countLabel?: T;
+  tiles?:
+    | T
+    | {
+        number?: T;
+        tone?: T;
+        title?: T;
+        image?: T;
+        quote?: T;
+        enableLink?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReelBlock_select".
+ */
+export interface ReelBlockSelect<T extends boolean = true> {
+  video?: T;
+  poster?: T;
+  label?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeatureCardBlock_select".
+ */
+export interface FeatureCardBlockSelect<T extends boolean = true> {
+  backgroundType?: T;
+  image?: T;
+  video?: T;
+  title?: T;
+  eyebrow?: T;
+  body?: T;
+  enableLink?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StudyCardsBlock_select".
+ */
+export interface StudyCardsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  enableLink?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  populateBy?: T;
+  categories?: T;
+  limit?: T;
+  selectedDocs?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TwoUpCardsBlock_select".
+ */
+export interface TwoUpCardsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  cards?:
+    | T
+    | {
+        tone?: T;
+        metaLeft?: T;
+        metaRight?: T;
+        title?: T;
+        body?: T;
+        buttonLabel?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsletterBlock_select".
+ */
+export interface NewsletterBlockSelect<T extends boolean = true> {
+  label?: T;
+  heading?: T;
+  body?: T;
+  form?: T;
+  buttonLabel?: T;
+  successMessage?: T;
+  finePrint?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
@@ -2416,6 +2878,7 @@ export interface CategoriesSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;
+  colour?: T;
   parent?: T;
   breadcrumbs?:
     | T
@@ -2750,7 +3213,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Wordmark and the "Index" menu that slides in from the nav button.
+ * The fixed three-column nav: wordmark left, index links centred, one link on the right. On phones the index links move into a menu that slides in from the right.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
@@ -2782,6 +3245,24 @@ export interface Header {
       }[]
     | null;
   /**
+   * Top right of the nav, e.g. "Contact". On phones it moves into the slide-in menu.
+   */
+  ctaLink: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+    label: string;
+  };
+  /**
    * Small secondary links shown at the bottom of the panel.
    */
   footerLinks?:
@@ -2809,51 +3290,32 @@ export interface Header {
   createdAt?: string | null;
 }
 /**
- * The dark "Ember" footer shown at the bottom of every page.
+ * The grey full-height footer on every page: mono top row, giant wordmark and disclosure, and four sound pads.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "footer".
  */
 export interface Footer {
   id: string;
-  headline?: string | null;
-  subhead?: string | null;
+  topLeft?: string | null;
   /**
-   * Short line under the wordmark, in the brand column.
+   * Hidden on phones.
    */
-  missionLine?: string | null;
+  topCenter?: string | null;
+  topRight?: string | null;
   /**
-   * Accent line under the mission line (rendered in gold).
+   * Set very large, one word per line, no full stop.
    */
-  signatureLine?: string | null;
-  columns?:
-    | {
-        heading: string;
-        links?:
-          | {
-              link: {
-                type?: ('reference' | 'custom') | null;
-                newTab?: boolean | null;
-                reference?:
-                  | ({
-                      relationTo: 'pages';
-                      value: string | Page;
-                    } | null)
-                  | ({
-                      relationTo: 'posts';
-                      value: string | Post;
-                    } | null);
-                url?: string | null;
-                label: string;
-              };
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  copyrightText?: string | null;
+  wordmark?: string | null;
+  /**
+   * The serif paragraph beside the wordmark.
+   */
   disclosure?: string | null;
+  copyrightText?: string | null;
+  padSignature?: string | null;
+  /**
+   * Small mono links under the top row, right-aligned.
+   */
   legalLinks?:
     | {
         link: {
@@ -2913,6 +3375,15 @@ export interface HeaderSelect<T extends boolean = true> {
         meta?: T;
         id?: T;
       };
+  ctaLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
   footerLinks?:
     | T
     | {
@@ -2937,32 +3408,13 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
-  headline?: T;
-  subhead?: T;
-  missionLine?: T;
-  signatureLine?: T;
-  columns?:
-    | T
-    | {
-        heading?: T;
-        links?:
-          | T
-          | {
-              link?:
-                | T
-                | {
-                    type?: T;
-                    newTab?: T;
-                    reference?: T;
-                    url?: T;
-                    label?: T;
-                  };
-              id?: T;
-            };
-        id?: T;
-      };
-  copyrightText?: T;
+  topLeft?: T;
+  topCenter?: T;
+  topRight?: T;
+  wordmark?: T;
   disclosure?: T;
+  copyrightText?: T;
+  padSignature?: T;
   legalLinks?:
     | T
     | {

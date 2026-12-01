@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
-import { Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google'
+import { IBM_Plex_Serif, Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
@@ -39,6 +39,14 @@ const playfairDisplay = Playfair_Display({
   variable: '--font-playfair',
 })
 
+// Colourway register: homepage statements, tile quotes and the footer line.
+const plexSerif = IBM_Plex_Serif({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  weight: ['400', '500'],
+  variable: '--font-plex-serif',
+})
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   // 700 is only used by the exit-guide CTA button. Without a real bold file
@@ -58,6 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         GeistMono.variable,
         inter.variable,
         playfairDisplay.variable,
+        plexSerif.variable,
         jetbrainsMono.variable,
         meshedDisplay.variable,
       )}

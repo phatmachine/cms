@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethink the Machine — colourway theme</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Issue page — colourway" description="Alternate theme: teenage engineering colourway (warm greys, black, signal teal, blue, yellow) on a Nothing-style section flow. Keeps RTM's hero type + image filter and JetBrains Mono labels; IBM Plex Serif for statements, a reel with tape-deck controls, and a K.O. II-coloured footer." -->
+<helmet><script src="./ds-base.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&amp;display=swap"><style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{background:#f2f1ed;color:#111110;font-family:'Inter',system-ui,sans-serif;line-height:1.2;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{text-decoration:none;color:inherit}ul{list-style:none}button,input{font:inherit;color:inherit}
+:root{--acc:#64b6bd}
+html body{background-color:#e4e0dd;background-image:radial-gradient(circle,rgba(70,64,60,.065) 0.9px,transparent 1.3px);background-size:7px 7px;background-attachment:fixed}
+html a.card,html a.tile,html a.pill,html a.fb{opacity:1}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;border-radius:999px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:background .25s ease,color .25s ease}
+.pill-ink{background:#111110;color:#f2f1ed}.pill-ink:hover{background:var(--acc);color:#111110}
+.pill-line{border:1px solid currentColor}.pill-line:hover{background:#111110;color:#f2f1ed;border-color:#111110}
+.pill-light{background:#f2f1ed;color:#111110}.pill-light:hover{background:var(--acc)}
+.card{border-radius:22px;overflow:hidden;position:relative}
+.duo{position:absolute;inset:0;mix-blend-mode:multiply}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(1.05);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.tile:hover .duo img,.card:hover .zoom{transform:scale(1.04)}
+.zoom{transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.fc{display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 18px;border:1px solid rgba(253,252,247,.7);border-radius:999px;background:none;color:#fdfcf7;cursor:pointer;transition:background .2s ease,color .2s ease}
+.fc:hover{background:#fdfcf7;color:#141414}
+.fb{flex:var(--g) 1 0;min-width:0;overflow:hidden;white-space:nowrap;border:0;font:inherit;text-align:left;cursor:pointer;transform-origin:50% 100%;will-change:flex-grow,transform;-webkit-tap-highlight-color:transparent}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g3,.g2,.split{grid-template-columns:minmax(0,1fr)!important}.hide-sm{display:none!important}}
+</style></helmet>
+
+
+<div style="{{ themeVars }}">
+
+<!-- ─── NAV ─────────────────────────────────────────────── -->
+<nav aria-label="Main" style="position:fixed;top:0;left:0;width:100%;padding:22px 32px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;z-index:10001;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.15em;color:#fdfcf7;mix-blend-mode:difference">
+<div>[ Rethink the Machine ]</div>
+<div style="text-align:center" class="hide-sm"><a href="#" style="margin:0 12px">Journal</a><a href="#" style="margin:0 12px">Archive</a><a href="#" style="margin:0 12px">Studio</a><a href="#" style="margin:0 12px">Manifesto</a></div>
+<div style="text-align:right"><a href="#">Inquiry ( 0 )</a></div>
+</nav>
+
+<!-- ─── 1 · HERO (original treatment) ──────────────────── -->
+<section>
+<div style="position:relative;overflow:hidden;height:100vh;min-height:620px;display:flex;align-items:center;justify-content:center;padding:0 1.5vw;background:#ebe7d5">
+<img src="assets/imagery/hero-portrait.jpg" alt="Cinematic portrait" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:sepia(0.3) contrast(1.05) brightness(0.9);opacity:.85;z-index:1">
+<h1 style="position:relative;z-index:2;width:100%;font-size:min(21.5vw,30vh);font-weight:900;letter-spacing:-0.06em;line-height:0.78;text-align:center;text-transform:uppercase;color:#fdfcf7;mix-blend-mode:difference;margin-top:-2vh">Rethink<br>The<br>Machine</h1>
+<div style="position:absolute;left:32px;bottom:28px;z-index:3;display:flex;align-items:center;gap:20px;color:#fdfcf7">
+<a href="#" class="pill pill-light">Discover</a>
+<div class="m" style="display:flex;align-items:center;gap:10px"><span class="dot" style="background:var(--acc)"></span>Issue ( 001 ) — The human interface</div>
+</div>
+<div class="hide-sm" style="position:absolute;bottom:32px;right:32px;z-index:3;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;color:#fdfcf7;opacity:.85">Est. 2024 / Los Angeles / Tokyo<br>34.0522° N, 118.2437° W</div>
+</div>
+</section>
+
+<!-- ─── 2 · STATEMENT BANNER ───────────────────────────── -->
+<section class="split" style="padding:140px 32px 120px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px">
+<div style="grid-column:1 / 4;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.1em;padding-top:12px;color:#55554f;border-top:0.5px solid #111110">Our Philosophy ( 01 )<br><br><span style="color:#111110">Los Angeles, Dec 2026</span></div>
+<div style="grid-column:4 / 13">
+<p style="font-family:'IBM Plex Serif',Georgia,serif;font-weight:400;font-size:3.6vw;line-height:1.12;letter-spacing:-0.02em;color:#2a2a27">We believe the future of technology isn't found in "smooth" perfection, but in the <span style="font-style:italic">glorious friction</span> of human touch.</p>
+<a href="#" class="pill pill-line" style="margin-top:44px">Read the manifesto</a>
+</div>
+</section>
+
+<!-- ─── 3 · EXPLORE BY DISCIPLINE (4 colour tiles) ─────── -->
+<section style="padding:0 12px 120px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;padding:0 20px 28px">
+<h2 style="font-size:clamp(32px,3.6vw,56px);font-weight:900;letter-spacing:-0.04em;text-transform:uppercase;line-height:.9">Explore by<br>discipline.</h2>
+<span class="m" style="color:#55554f">( 04 )</span>
+</div>
+<div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<a href="#" class="card tile" style="aspect-ratio:3 / 4;background:#2b6fe8;color:#fdfcf7;display:block">
+<div class="duo"><img src="assets/imagery/work-01-digital-organicism.jpg" alt=""></div>
+<div style="position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between">
+<span class="m">( 001 )</span>
+<span style="font-size:clamp(22px,2vw,30px);font-weight:900;letter-spacing:-0.03em;text-transform:uppercase;line-height:.92">Digital<br>organicism</span>
+</div></a>
+<a href="#" class="card tile" style="aspect-ratio:3 / 4;background:#c9c8c1;color:#111110;display:block">
+<div class="duo"><img src="assets/imagery/work-02-tactical-hardware.jpg" alt=""></div>
+<div style="position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between">
+<span class="m">( 002 )</span>
+<span style="font-size:clamp(22px,2vw,30px);font-weight:900;letter-spacing:-0.03em;text-transform:uppercase;line-height:.92;color:#fdfcf7;mix-blend-mode:difference">Tactical<br>hardware</span>
+</div></a>
+<a href="#" class="card tile" style="aspect-ratio:3 / 4;background:var(--acc);color:#111110;display:block">
+<div class="duo"><img src="assets/imagery/work-03-narrative-film.jpg" alt=""></div>
+<div style="position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between">
+<span class="m">( 003 )</span>
+<span style="font-size:clamp(22px,2vw,30px);font-weight:900;letter-spacing:-0.03em;text-transform:uppercase;line-height:.92">Narrative<br>film</span>
+</div></a>
+<a href="#" class="card tile" style="aspect-ratio:3 / 4;background:#111110;color:#f2f1ed;display:block">
+<div style="position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between">
+<span class="m" style="display:flex;justify-content:space-between"><span>( 004 )</span><span style="display:flex;gap:6px"><span class="dot" style="background:#2b6fe8"></span><span class="dot" style="background:#c9c8c1"></span><span class="dot" style="background:var(--acc)"></span><span class="dot" style="background:#ffc21a"></span></span></span>
+<span style="font-family:'IBM Plex Serif',Georgia,serif;font-size:clamp(20px,1.9vw,28px);line-height:1.15;color:#ffc21a">Twelve rules for living with machines.</span>
+<span style="font-size:clamp(22px,2vw,30px);font-weight:900;letter-spacing:-0.03em;text-transform:uppercase;line-height:.92">Field<br>manifesto</span>
+</div></a>
+</div>
+</section>
+
+<!-- ─── 4 · REEL (pinned full-screen video, grows in on scroll, flat controller) ── -->
+<section data-rtm-reel-track="" style="position:relative;height:200vh;margin-bottom:120px">
+<div style="position:sticky;top:0;height:100vh;overflow:hidden">
+<div data-rtm-reel-frame="" style="position:absolute;inset:0;background:#141414;overflow:hidden;clip-path:inset(10% 5% round 22px);will-change:clip-path">
+<video data-rtm-reel="" src="assets/video/reel.mp4" poster="assets/imagery/work-02-tactical-hardware.jpg" muted autoplay loop playsinline preload="metadata" onTimeUpdate="{{ tick }}" onPlay="{{ onPlay }}" onPause="{{ onPause }}" aria-label="Studio reel: The Ghost Inside, Silent Logic, Machine Skin" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(0.3) contrast(1.05) brightness(0.9)"></video>
+<div aria-hidden="true" style="position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.35),transparent 18%,transparent 78%,rgba(0,0,0,.5))"></div>
+<div class="m" style="position:absolute;top:72px;left:32px;color:#fdfcf7;z-index:2">Reel ( 001 )</div>
+<div style="position:absolute;left:28px;right:28px;bottom:26px;z-index:2;display:flex;align-items:center;gap:20px;color:#fdfcf7">
+<button type="button" class="fc" onClick="{{ toggle }}" aria-label="{{ toggleLabel }}">
+<sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0h3.5v12H0zM7.5 0H11v12H7.5z" fill="currentColor"/></svg></sc-if>
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0v12l11-6z" fill="currentColor"/></svg></sc-if>
+<span class="m">{{ toggleWord }}</span>
+</button>
+<button type="button" onClick="{{ seek }}" aria-label="Seek in reel" style="flex:1;height:28px;position:relative;background:none;border:0;cursor:pointer;color:#fdfcf7">
+<span aria-hidden="true" style="position:absolute;left:0;right:0;top:50%;height:10px;margin-top:-5px;background:repeating-linear-gradient(90deg,rgba(253,252,247,.45) 0 1px,transparent 1px 10%)"></span>
+<span aria-hidden="true" style="position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(253,252,247,.45)"></span>
+<span aria-hidden="true" style="position:absolute;left:0;top:50%;height:1px;width:{{ pct }}%;background:#fdfcf7"></span>
+<span aria-hidden="true" style="position:absolute;top:50%;left:{{ pct }}%;width:2px;height:18px;margin:-9px 0 0 -1px;background:var(--acc)"></span>
+</button>
+<span class="m" style="min-width:104px;text-align:right">{{ clock }}</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ─── 5 · CAMPAIGN FEATURE ───────────────────────────── -->
+<section style="padding:0 12px 120px">
+<div class="card" style="height:88vh;min-height:560px;background:#f0eee2;display:flex;align-items:center;justify-content:center">
+<img class="zoom" src="assets/imagery/work-02-tactical-hardware.jpg" alt="Silent Logic — hardware study" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(0.3) contrast(1.05) brightness(0.9);opacity:.9">
+<h2 style="position:relative;z-index:2;font-size:11vw;font-weight:900;letter-spacing:-0.04em;line-height:0.85;text-align:center;text-transform:uppercase;color:#fdfcf7;mix-blend-mode:difference">Silent<br>Logic</h2>
+<div style="position:absolute;left:32px;bottom:32px;z-index:3;max-width:440px;color:#fdfcf7">
+<div class="m" style="margin-bottom:14px">Studio ( Tactical hardware )</div>
+<p style="font-size:17px;line-height:1.5;margin-bottom:20px">Industrial design for the next generation of analog-first computing. Wood, steel, and silicon in perfect tension.</p>
+<a href="#" class="pill pill-light">Discover the study</a>
+</div>
+</div>
+</section>
+
+<!-- ─── 5 · CURRENT STUDIES (product row) ──────────────── -->
+<section style="padding:0 12px 120px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;padding:0 20px 28px">
+<h2 style="font-size:clamp(32px,3.6vw,56px);font-weight:900;letter-spacing:-0.04em;text-transform:uppercase;line-height:.9">Current studies.</h2>
+<a href="#" class="m" style="color:#55554f;border-bottom:1px solid currentColor;padding-bottom:3px">View archive</a>
+</div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<a href="#" class="card" style="background:#efebe8;display:flex;flex-direction:column">
+<div style="aspect-ratio:4 / 5;overflow:hidden"><img class="zoom" src="assets/imagery/work-01-digital-organicism.jpg" alt="The Ghost Inside" style="width:100%;height:100%;object-fit:cover;filter:sepia(0.2) contrast(1)"></div>
+<div style="padding:22px 22px 26px">
+<div class="m" style="display:flex;justify-content:space-between;color:#55554f;margin-bottom:14px"><span>[001] Digital Organicism</span><span class="dot" style="background:#2b6fe8"></span></div>
+<h3 style="font-size:28px;font-weight:700;letter-spacing:-0.02em;text-transform:uppercase;margin-bottom:10px">The Ghost Inside</h3>
+<p style="font-size:16px;line-height:1.5;color:#4a4a45">A study on biometric feedback and how neural pathways respond to generative ambient light.</p>
+</div></a>
+<a href="#" class="card" style="background:#efebe8;display:flex;flex-direction:column">
+<div style="aspect-ratio:4 / 5;overflow:hidden"><img class="zoom" src="assets/imagery/work-02-tactical-hardware.jpg" alt="Silent Logic" style="width:100%;height:100%;object-fit:cover;filter:sepia(0.2) contrast(1)"></div>
+<div style="padding:22px 22px 26px">
+<div class="m" style="display:flex;justify-content:space-between;color:#55554f;margin-bottom:14px"><span>[002] Tactical Hardware</span><span class="dot" style="background:#8f8e86"></span></div>
+<h3 style="font-size:28px;font-weight:700;letter-spacing:-0.02em;text-transform:uppercase;margin-bottom:10px">Silent Logic</h3>
+<p style="font-size:16px;line-height:1.5;color:#4a4a45">Industrial design for analog-first computing. Wood, steel, and silicon in tension.</p>
+</div></a>
+<a href="#" class="card" style="background:#efebe8;display:flex;flex-direction:column">
+<div style="aspect-ratio:4 / 5;overflow:hidden"><img class="zoom" src="assets/imagery/work-03-narrative-film.jpg" alt="Machine Skin" style="width:100%;height:100%;object-fit:cover;filter:sepia(0.2) contrast(1)"></div>
+<div style="padding:22px 22px 26px">
+<div class="m" style="display:flex;justify-content:space-between;color:#55554f;margin-bottom:14px"><span>[003] Narrative Film</span><span class="dot" style="background:var(--acc)"></span></div>
+<h3 style="font-size:28px;font-weight:700;letter-spacing:-0.02em;text-transform:uppercase;margin-bottom:10px">Machine Skin</h3>
+<p style="font-size:16px;line-height:1.5;color:#4a4a45">A cinematic exploration of how we wear technology. Textiles with responsive micro-circuits.</p>
+</div></a>
+</div>
+</section>
+
+<!-- ─── 6 · TWO-UP CARDS ───────────────────────────────── -->
+<section style="padding:0 12px 120px">
+<div style="padding:0 20px 28px">
+<h2 style="font-size:clamp(32px,3.6vw,56px);font-weight:900;letter-spacing:-0.04em;text-transform:uppercase;line-height:.9">Read slowly.</h2>
+<p style="font-family:'IBM Plex Serif',Georgia,serif;font-size:20px;color:#3d3d39;margin-top:14px">Long-form thinking, printed in small batches.</p>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<a href="#" class="card" style="z-index:10000;background:var(--acc);color:#111110;min-height:460px;padding:32px;display:flex;flex-direction:column;justify-content:space-between">
+<div class="m" style="display:flex;justify-content:space-between"><span>Journal ( 12 )</span><span>Weekly</span></div>
+<div>
+<h3 style="font-size:clamp(40px,5vw,84px);font-weight:900;letter-spacing:-0.045em;text-transform:uppercase;line-height:.85;margin-bottom:22px">The<br>Journal</h3>
+<p style="font-size:17px;line-height:1.5;max-width:380px;margin-bottom:24px">Essays on attention, ownership and the tools that shape us.</p>
+<span class="pill pill-ink">Discover</span>
+</div></a>
+<a href="#" class="card" style="background:#c9c8c1;color:#111110;min-height:460px;padding:32px;display:flex;flex-direction:column;justify-content:space-between">
+<div class="m" style="display:flex;justify-content:space-between"><span>Archive ( 2024— )</span><span>Open</span></div>
+<div>
+<h3 style="font-size:clamp(40px,5vw,84px);font-weight:900;letter-spacing:-0.045em;text-transform:uppercase;line-height:.85;margin-bottom:22px">The<br>Archive</h3>
+<p style="font-size:17px;line-height:1.5;max-width:380px;margin-bottom:24px;color:#3d3d33">Every study, film and object the studio has made, catalogued.</p>
+<span class="pill pill-ink">Discover</span>
+</div></a>
+</div>
+</section>
+
+<!-- ─── 7 · MAILING LIST ───────────────────────────────── -->
+<section style="padding:0 12px 12px">
+<div class="card split" style="background:#111110;color:#f2f1ed;padding:56px 32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:end">
+<div>
+<div class="m" style="color:#ffc21a;margin-bottom:18px">Newsletter ( Monthly )</div>
+<h2 style="font-size:clamp(36px,4.4vw,72px);font-weight:900;letter-spacing:-0.045em;text-transform:uppercase;line-height:.88">Join the<br>slow list.</h2>
+</div>
+<div>
+<p style="font-size:17px;line-height:1.5;color:#c9c8c1;margin-bottom:24px;max-width:440px">One letter a month. No tracking pixels, no growth hacks — just what we're thinking about.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<label for="rtm-email" class="m" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+<input id="rtm-email" type="email" placeholder="Email address" style="flex:1;min-width:220px;height:44px;border-radius:999px;border:1px solid #55554f;background:transparent;padding:0 22px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#f2f1ed">
+<button type="button" class="pill" style="background:var(--acc);color:#111110;border:0;cursor:pointer">Sign up</button>
+</div>
+<p class="m" style="font-size:9px;color:#8f8e86;margin-top:16px">By signing up you agree to our Privacy Policy.</p>
+</div>
+</div>
+</section>
+
+<!-- ─── FOOTER (K.O. II colourway) ─────────────────────── -->
+<footer data-rtm-signal="" style="position:relative;overflow:hidden;background:#b9bab6;color:#141414;min-height:100vh;margin-top:12px">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rtm-signal" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence data-sig-turb="" type="fractalNoise" baseFrequency="0.0008 0.09" numOctaves="1" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0  0 0 0 1 0" result="nx"/><feDisplacementMap data-sig-disp="" in="SourceGraphic" in2="nx" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div data-sig-text="" style="min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:72px 12px 12px;background:#b9bab6;will-change:filter,transform">
+<div class="m" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 20px;color:#2f2f2d">
+<span>( RTM ) Rethink the Machine</span>
+<span class="hide-sm" style="text-align:center">Issue 001 — The human interface</span>
+<span style="text-align:right">Los Angeles / Tokyo</span>
+</div>
+<div style="padding:8vh 20px 6vh;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap">
+<div style="font-size:min(17vw,21vh);font-weight:900;letter-spacing:-0.06em;line-height:.8;text-transform:uppercase;max-width:100%">Rethink<br>the<br>machine</div>
+<p style="font-family:'IBM Plex Serif',Georgia,serif;font-size:20px;line-height:1.35;max-width:380px;color:#2f2f2d">Disclosure always, it's an independent critique, no guilt if you exit. You can leave whenever you want. That's the point.</p>
+</div>
+<div class="fbrow" data-rtm-pads="" style="display:flex;gap:6px;height:50px;touch-action:pan-y">
+<button type="button" class="m fb" data-g="6" data-voice="kick" aria-label="Pad 1, kick" style="--g:6;background:#3d3e3c;color:#d9d9d5;border-radius:10px;padding:0 20px;display:flex;align-items:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.12em">© 2026 Rethink the Machine</button>
+<a href="#" class="m fb" data-g="2" data-voice="blip" style="--g:2;background:var(--acc);color:#111110;border-radius:10px;padding:0 20px;display:flex;align-items:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.12em">↑ Top</a>
+<button type="button" class="fb" data-g="1" data-voice="hat" aria-label="Pad 3, hat" style="--g:1;background:#3d3e3c;border-radius:10px"></button>
+<button type="button" class="m fb" data-g="3" data-voice="snare" aria-label="Pad 4, snare" style="--g:3;background:#141414;color:#b9bab6;border-radius:10px;padding:0 20px;display:flex;align-items:center;justify-content:flex-end;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.12em">Built on carbon</button>
+</div>
+</div>
+<canvas data-sig-noise="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;opacity:0;z-index:5"></canvas>
+<div data-sig-scan="" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;opacity:0;z-index:6;background:repeating-linear-gradient(0deg,rgba(20,20,20,.22) 0 1px,transparent 1px 3px)"></div>
+<div data-sig-roll="" aria-hidden="true" style="position:absolute;left:0;right:0;height:18%;top:0;pointer-events:none;opacity:0;z-index:7;background:linear-gradient(to bottom,transparent,rgba(242,241,237,.45) 45%,rgba(242,241,237,.15) 62%,transparent)"></div>
+<div data-sig-vig="" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;opacity:0;z-index:8;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgba(10,10,10,.55))"></div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","options":["#64b6bd","#ff5a1f","#ffc21a","#2b6fe8"],"default":"#64b6bd","tsType":"string","section":"Theme"}}'>
+const REEL = () => document.querySelector('[data-rtm-reel]');
+const PAD = n => String(n).padStart(2, '0');
+
+
+/* ── Reel: grows from an inset card to full-bleed as it scrolls in, then stays pinned full-screen ── */
+function rtmReelReveal() {
+  const track = document.querySelector('[data-rtm-reel-track]');
+  const frame = document.querySelector('[data-rtm-reel-frame]');
+  if (!track || !frame) return null;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { frame.style.clipPath = 'none'; return null; }
+  let raf = null;
+  const ease = x => x * x * (3 - 2 * x);   // smoothstep: gentle in, gentle out
+  const update = () => {
+    raf = null;
+    const top = track.getBoundingClientRect().top, vh = window.innerHeight;
+    const e = ease(Math.min(1, Math.max(0, 1 - top / vh)));  // 0 when entering, 1 once pinned
+    const k = 1 - e;
+    frame.style.clipPath = k < 0.001 ? 'inset(0 0 round 0px)' : 'inset(' + (k * 10).toFixed(3) + '% ' + (k * 5).toFixed(3) + '% round ' + (k * 22).toFixed(1) + 'px)';
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+  return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
+}
+
+/* ── Footer wordmark: weak-signal 80s TV distortion that clears as you reach the end of the page ── */
+function rtmSignal() {
+  const box = document.querySelector('[data-rtm-signal]');
+  if (!box) return null;
+  const text = box.querySelector('[data-sig-text]'), disp = box.querySelector('[data-sig-disp]'), turb = box.querySelector('[data-sig-turb]');
+  const cv = box.querySelector('[data-sig-noise]'), scan = box.querySelector('[data-sig-scan]'), roll = box.querySelector('[data-sig-roll]');
+  const foot = box; const vig = box.querySelector('[data-sig-vig]');
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  const cx = cv.getContext('2d'); let img = null;
+  const sizeNoise = () => { cv.width = Math.max(80, Math.round(box.clientWidth / 2)); cv.height = Math.max(60, Math.round(box.clientHeight / 2)); img = cx.createImageData(cv.width, cv.height); };
+  sizeNoise();
+  const smooth = x => x * x * (3 - 2 * x);
+  let raf = null, visible = false, t0 = performance.now(), burst = 0, rollY = 0, seed = 3;
+
+  // Event, not scroll position: when the footer comes into view the signal drops out,
+  // holds broken for a beat, then pulls into focus with two brief relapses and locks sharp.
+  let seqStart = null, armed = true;
+  const HOLD = 0.9, CLEAR = 2.6, END = HOLD + CLEAR + 0.3;
+  function intensity(now) {
+    if (seqStart == null) return 0;
+    const t = (now - seqStart) / 1000;
+    if (t >= END) return 0;
+    if (t < HOLD) return 1;
+    const base = 1 - smooth(Math.min(1, (t - HOLD) / CLEAR));
+    const relapse = 0.85 * Math.exp(-Math.pow((t - 1.75) / 0.09, 2)) + 0.55 * Math.exp(-Math.pow((t - 2.6) / 0.07, 2));
+    return Math.min(1, base + relapse);
+  }
+  function frame(now) {
+    raf = null;
+    const I = intensity(now);
+    if (Math.random() < 0.05 * I) burst = 1;                        // sudden dropouts
+    burst *= 0.86;
+    const k = Math.min(1, I + burst * I * 0.9);
+    if (k < 0.004) {
+      text.style.filter = 'none'; text.style.transform = 'none'; text.style.textShadow = 'none'; text.style.opacity = '1';
+      cv.style.opacity = '0'; scan.style.opacity = '0'; roll.style.opacity = '0'; vig.style.opacity = '0';
+    } else {
+      const tt = (now - t0) / 1000;
+      seed = (seed + 1) % 97; turb.setAttribute('seed', String(seed));
+      turb.setAttribute('baseFrequency', '0.0006 ' + (0.08 + 0.32 * Math.random() * k).toFixed(3));
+      disp.setAttribute('scale', (k * 110 + burst * 120).toFixed(1));
+      const ab = (k * 8 + burst * 10);
+      text.style.textShadow = ab.toFixed(1) + 'px 0 rgba(255,40,80,' + (0.55 * k).toFixed(2) + '), ' + (-ab).toFixed(1) + 'px 0 rgba(0,190,255,' + (0.55 * k).toFixed(2) + ')';
+      text.style.filter = 'url(#rtm-signal) blur(' + (k * 2).toFixed(2) + 'px) contrast(' + (1 + k * 0.35).toFixed(2) + ') brightness(' + (1 + (Math.random() - 0.5) * 0.18 * k).toFixed(3) + ') saturate(' + (1 - k * 0.5).toFixed(2) + ')';
+      const jump = (Math.random() < 0.14 * k ? (Math.random() - 0.5) * 50 * k : 0) + Math.sin(tt * 31) * 1.5 * k;
+      const vhold = burst > 0.3 ? (Math.random() - 0.5) * 24 * burst : 0;
+      text.style.transform = 'translate3d(' + jump.toFixed(1) + 'px,' + vhold.toFixed(1) + 'px,0) skewX(' + ((Math.random() - 0.5) * 1.5 * k).toFixed(2) + 'deg)';
+      text.style.opacity = (1 - (Math.random() < 0.08 * k ? 0.5 * k : 0)).toFixed(2);
+      const d = img.data, W = cv.width;                              // fine static with faint line banding
+      for (let i = 0, px = 0; i < d.length; i += 4, px++) { const row = (px / W) | 0; const band = (row % 3 === 0) ? 40 : 0; const v = 130 + Math.random() * 125 - band; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+      cx.putImageData(img, 0, 0);
+      cv.style.opacity = (k * 0.6).toFixed(3); vig.style.opacity = (k * 0.9).toFixed(3);
+      scan.style.opacity = (0.25 + k * 0.75).toFixed(3) * (k > 0.02 ? 1 : 0);
+      rollY = (rollY + 0.6 + k * 2.4) % 120;                          // rolling vertical-hold bar
+      roll.style.top = (rollY - 14) + '%'; roll.style.opacity = (k * 0.9).toFixed(3);
+    }
+    const running = seqStart != null && (now - seqStart) / 1000 < END;
+    if (visible && running) raf = requestAnimationFrame(frame);
+    else if (!running) seqStart = null;
+  }
+  const io = new IntersectionObserver(es => {
+    const r = es[0].intersectionRatio; visible = r > 0;
+    if (r < 0.04) armed = true;                                       // left view: re-arm so it replays
+    if (armed && r >= 0.3) { armed = false; seqStart = performance.now(); if (!raf) raf = requestAnimationFrame(frame); }
+  }, { threshold: [0, 0.04, 0.15, 0.3, 0.5] });
+  io.observe(box);
+  window.addEventListener('resize', sizeNoise);
+  return () => { io.disconnect(); window.removeEventListener('resize', sizeNoise); if (raf) cancelAnimationFrame(raf); };
+}
+
+/* ── Spring pads: widths follow the cursor on springs; pads play K.O.-style hits ── */
+function rtmPads(row) {
+  const pads = Array.from(row.querySelectorAll('[data-g]'));
+  const base = pads.map(p => Number(p.dataset.g));
+  const sum = base.reduce((a, b) => a + b, 0);
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const w = base.map(g => ({ x: g, v: 0, t: g }));      // width springs (flex-grow)
+  const d = pads.map(() => ({ x: 1, v: 0 }));           // dip springs (scaleY)
+  let mx = null, lastMx = null, raf = null, last = 0, ctx = null, hoverIdx = -1;
+
+  const K = 210, C = 13, KD = 520, CD = 15;             // stiffness / damping
+
+  function centres() { // centres from the RESTING layout, so targets never chase themselves
+    let acc = 0; return base.map(g => { const c = (acc + g / 2) / sum; acc += g; return c; });
+  }
+  function targets() {
+    const cs = centres();
+    w.forEach((s, i) => {
+      if (mx == null) { s.t = base[i]; return; }
+      const dist = (mx - cs[i]);
+      const infl = Math.exp(-Math.pow(dist / 0.16, 2));
+      s.t = base[i] * (1 - 0.4 * infl);
+    });
+  }
+  function step(ts) {
+    const dt = Math.min(0.032, (ts - (last || ts)) / 1000 || 0.016); last = ts;
+    let moving = false;
+    w.forEach((s, i) => {
+      const a = -K * (s.x - s.t) - C * s.v; s.v += a * dt; s.x += s.v * dt;
+      if (Math.abs(s.v) > 0.002 || Math.abs(s.x - s.t) > 0.002) moving = true;
+      pads[i].style.flexGrow = Math.max(0.15, s.x).toFixed(4);
+    });
+    d.forEach((s, i) => {
+      const a = -KD * (s.x - 1) - CD * s.v; s.v += a * dt; s.x += s.v * dt;
+      if (Math.abs(s.v) > 0.002 || Math.abs(s.x - 1) > 0.001) moving = true;
+      pads[i].style.transform = 'scaleY(' + s.x.toFixed(4) + ')';
+    });
+    raf = moving ? requestAnimationFrame(step) : null;
+    if (!raf) last = 0;
+  }
+  function kick() { if (reduce) { w.forEach((s, i) => { s.x = s.t; pads[i].style.flexGrow = s.t; }); return; } if (!raf) raf = requestAnimationFrame(step); }
+
+  // ── sound: tiny synth, no samples ──
+  function audio() { if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); } if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+  function noise(a, len) { const b = a.createBuffer(1, Math.floor(a.sampleRate * len), a.sampleRate); const ch = b.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; const n = a.createBufferSource(); n.buffer = b; return n; }
+  function play(voice, vol) {
+    const a = ctx; if (!a) return; const t = a.currentTime; const out = a.createGain(); out.gain.value = vol; out.connect(a.destination);
+    const env = (node, peak, dec) => { const g = a.createGain(); g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dec); node.connect(g); g.connect(out); return g; };
+    if (voice === 'kick') { const o = a.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.22); env(o, 1, 0.45); o.start(t); o.stop(t + 0.5); const c = noise(a, 0.02); env(c, 0.25, 0.02); c.start(t); }
+    if (voice === 'blip') { const o = a.createOscillator(); o.type = 'square'; o.frequency.setValueAtTime(1320, t); o.frequency.exponentialRampToValueAtTime(880, t + 0.06); env(o, 0.22, 0.16); o.start(t); o.stop(t + 0.2); }
+    if (voice === 'hat') { const n = noise(a, 0.08); const f = a.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7200; n.connect(f); env(f, 0.5, 0.06); n.start(t); }
+    if (voice === 'snare') { const n = noise(a, 0.2); const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1900; f.Q.value = 0.8; n.connect(f); env(f, 0.7, 0.17); n.start(t); const o = a.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(150, t + 0.08); env(o, 0.5, 0.1); o.start(t); o.stop(t + 0.15); }
+  }
+  function hit(i, vol) {
+    d[i].v -= 3.2 * vol; w[i].v -= 6 * vol;                // pad dips and squeezes, then springs back
+    pads.forEach((p, j) => { if (j !== i) w[j].v += 2 * vol * Math.exp(-Math.abs(j - i)); });
+    kick();
+  }
+
+  const onMove = e => {
+    const r = row.getBoundingClientRect(); const nx = (e.clientX - r.left) / r.width;
+    const vel = lastMx == null ? 0 : (nx - lastMx); lastMx = nx; mx = nx;
+    targets();
+    const cs = centres();
+    w.forEach((s, i) => { const infl = Math.exp(-Math.pow((nx - cs[i]) / 0.16, 2)); s.v -= Math.min(0.9, Math.abs(vel) * 20) * infl * base[i]; });
+    const idx = pads.findIndex(p => { const b = p.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right; });
+    if (idx !== -1 && idx !== hoverIdx) { hoverIdx = idx; if (ctx && ctx.state === 'running') play(pads[idx].dataset.voice, 0.18); }
+    kick();
+  };
+  const onLeave = () => { mx = null; lastMx = null; hoverIdx = -1; targets(); kick(); };
+  const onDown = e => { const i = pads.indexOf(e.currentTarget); if (!audio()) { hit(i, 1); return; } play(pads[i].dataset.voice, 0.9); hit(i, 1); };
+  const onKey = e => { if (e.key !== 'Enter' && e.key !== ' ') return; const i = pads.indexOf(e.currentTarget); if (audio()) play(pads[i].dataset.voice, 0.9); hit(i, 1); };
+  const onTop = e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
+
+  row.addEventListener('pointermove', onMove);
+  row.addEventListener('pointerleave', onLeave);
+  pads.forEach(p => { p.addEventListener('pointerdown', onDown); p.addEventListener('keydown', onKey); if (p.tagName === 'A') p.addEventListener('click', onTop); });
+  return () => {
+    row.removeEventListener('pointermove', onMove); row.removeEventListener('pointerleave', onLeave);
+    pads.forEach(p => { p.removeEventListener('pointerdown', onDown); p.removeEventListener('keydown', onKey); p.removeEventListener('click', onTop); });
+    if (raf) cancelAnimationFrame(raf); if (ctx && ctx.close) ctx.close();
+  };
+}
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { playing: false, t: 0, dur: 16.2 }; }
+  componentDidMount() {
+    this._reelOff = rtmReelReveal();
+    this._sigOff = rtmSignal();
+    const row = document.querySelector('[data-rtm-pads]');
+    if (row) this._padsOff = rtmPads(row);
+    const v = REEL();
+    if (!v) return;
+    v.muted = true; v.loop = true; v.playsInline = true;
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  }
+  componentWillUnmount() { if (this._padsOff) this._padsOff(); if (this._reelOff) this._reelOff(); if (this._sigOff) this._sigOff(); }
+  renderVals() {
+    const { playing, t, dur } = this.state;
+    const ctl = fn => () => { const v = REEL(); if (v) fn(v); };
+    return {
+      themeVars: '--acc:' + (this.props.accent || '#64b6bd'),
+      toggle: ctl(v => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }),
+      tick: e => this.setState({ t: e.target.currentTime, dur: e.target.duration || dur }),
+      onPlay: () => this.setState({ playing: true }),
+      onPause: () => this.setState({ playing: false }),
+      playing, paused: !playing,
+      toggleLabel: playing ? 'Pause reel' : 'Play reel',
+      toggleWord: playing ? 'Pause' : 'Play',
+      seek: e => { const v = REEL(); if (!v) return; const r = e.currentTarget.getBoundingClientRect(); const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); v.currentTime = f * (v.duration || dur); },
+      clock: PAD(Math.floor(t / 60)) + ':' + PAD(Math.floor(t % 60)) + ' / ' + PAD(Math.floor(dur / 60)) + ':' + PAD(Math.round(dur % 60)),
+      pct: Math.min(100, (t / dur) * 100).toFixed(2)
+    };
+  }
+}
+</script>
+</body>
+</html>

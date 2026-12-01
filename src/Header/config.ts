@@ -10,12 +10,13 @@ export const Header: GlobalConfig = {
     read: () => true,
   },
   admin: {
-    description: 'Wordmark and the "Index" menu that slides in from the nav button.',
+    description:
+      'The fixed three-column nav: wordmark left, index links centred, one link on the right. On phones the index links move into a menu that slides in from the right.',
   },
   fields: [
     {
       name: 'navItems',
-      label: 'Index links',
+      label: 'Index links (centre of the nav)',
       type: 'array',
       fields: [
         link({
@@ -38,6 +39,17 @@ export const Header: GlobalConfig = {
         },
       },
     },
+    link({
+      appearances: false,
+      overrides: {
+        name: 'ctaLink',
+        label: 'Right-hand link',
+        admin: {
+          description:
+            'Top right of the nav, e.g. "Contact". On phones it moves into the slide-in menu.',
+        },
+      },
+    }),
     linkGroup({
       appearances: false,
       overrides: {

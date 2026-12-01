@@ -13,8 +13,13 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = ({
     // The header and footer cache their links with the linked page populated
     // (slug, status). Refresh them so a renamed, published or unpublished
     // page (e.g. a Privacy page in the legal links) shows up correctly.
-    revalidateTag('global_header', 'max')
-    revalidateTag('global_footer', 'max')
+    // Only when a published version is involved: a draft can't appear in
+    // them, and the admin "Create new" view saves a draft *during render*,
+    // where Next.js forbids revalidateTag (it broke page creation).
+    if (doc._status === 'published' || previousDoc?._status === 'published') {
+      revalidateTag('global_header', 'max')
+      revalidateTag('global_footer', 'max')
+    }
 
     if (doc._status === 'published') {
       const path = doc.slug === 'home' ? '/' : `/${doc.slug}`

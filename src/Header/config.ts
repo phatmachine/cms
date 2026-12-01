@@ -3,6 +3,7 @@ import type { GlobalConfig } from 'payload'
 import { link } from '@/fields/link'
 import { linkGroup } from '@/fields/linkGroup'
 import { optionalLink } from '@/fields/optionalLink'
+import { validateHeadScripts } from '@/utilities/headScripts'
 import { revalidateHeader } from './hooks/revalidateHeader'
 
 export const Header: GlobalConfig = {
@@ -65,6 +66,17 @@ export const Header: GlobalConfig = {
       type: 'text',
       label: 'Panel footer note',
       defaultValue: 'No guilt at your exit. Close this whenever you want.',
+    },
+    {
+      name: 'headScripts',
+      type: 'code',
+      label: 'Head scripts',
+      admin: {
+        language: 'html',
+        description:
+          'Paste third-party snippets (e.g. analytics) exactly as the vendor gives them. Added inside <head> on every public page, not the admin. Only <script> tags and HTML comments are allowed. Scripts run in every visitor\'s browser: only paste code from vendors you trust.',
+      },
+      validate: (value: string | null | undefined) => validateHeadScripts(value),
     },
   ],
   hooks: {

@@ -79,6 +79,9 @@
   --cw-accent: #64b6bd;
   --cw-blue: #2b6fe8;
   --cw-yellow: #ffc21a;
+  /* Extra tile / card colours (Colour tiles, Two-up cards). */
+  --cw-guava: #e89eb8;
+  --cw-pumpkin: #ff7518;
   --cw-paper: #fdfcf7;
   --cw-footer: #b9bab6;
   --cw-footer-meta: #2f2f2d;

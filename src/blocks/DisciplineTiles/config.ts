@@ -8,6 +8,8 @@ export const toneOptions = [
   { label: 'Teal', value: 'teal' },
   { label: 'Ink (black)', value: 'ink' },
   { label: 'Yellow', value: 'yellow' },
+  { label: 'Guava (pink)', value: 'guava' },
+  { label: 'Pumpkin (orange)', value: 'pumpkin' },
 ]
 
 export const DisciplineTiles: Block = {

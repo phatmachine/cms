@@ -1603,7 +1603,7 @@ export interface DisciplineTilesBlock {
          * e.g. "001"
          */
         number?: string | null;
-        tone: 'blue' | 'grey' | 'teal' | 'ink' | 'yellow';
+        tone: 'blue' | 'grey' | 'teal' | 'ink' | 'yellow' | 'guava' | 'pumpkin';
         /**
          * Two short lines, e.g. "Exit" / "guides".
          */
@@ -1740,7 +1740,7 @@ export interface TwoUpCardsBlock {
   intro?: string | null;
   cards?:
     | {
-        tone: 'blue' | 'grey' | 'teal' | 'ink' | 'yellow';
+        tone: 'blue' | 'grey' | 'teal' | 'ink' | 'yellow' | 'guava' | 'pumpkin';
         metaLeft?: string | null;
         metaRight?: string | null;
         /**

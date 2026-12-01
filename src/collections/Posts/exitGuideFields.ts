@@ -104,7 +104,7 @@ export const exitGuideTab: Tab = {
           name: 'logoWidth',
           type: 'number',
           label: 'Logo width (px)',
-          defaultValue: 160,
+          defaultValue: 300,
           min: 40,
           max: 600,
           admin: {

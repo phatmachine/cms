@@ -11,7 +11,7 @@ import { asTone, lines, toneClass } from './tones'
 const isMedia = (value: unknown): value is MediaType => Boolean(value) && typeof value === 'object'
 
 const titleClass =
-  'font-rtm-display text-[clamp(22px,2vw,30px)] font-black uppercase leading-[0.92] tracking-[-0.03em]'
+  'font-rtm-display text-[clamp(22px,2vw,30px)] font-black uppercase leading-[0.92] tracking-[-0.03em] text-cw-paper'
 
 /**
  * Colourway tiles (FieldUnit.dc.html, section 3): up to four 3:4 colour

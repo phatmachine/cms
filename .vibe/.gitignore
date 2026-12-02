@@ -1,0 +1,40 @@
+# Vibe configuration and scripts
+# These files are specific to this development environment
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Log files
+*.log
+
+# Environment-specific files
+.env
+.env.local
+.env.*.local
+
+# IDE-specific files
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Cache directories
+.cache/
+__pycache__/
+
+# Note: The actual .vibe directory and its core files (SKILL.md, config.json, scripts/) 
+# should be committed as they contain important site-specific configuration
+# and deployment automation that should be shared with the team.

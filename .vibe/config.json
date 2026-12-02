@@ -1,0 +1,94 @@
+{
+  "site": {
+    "name": "rethinkthemachine.com",
+    "description": "Exit Big Tech guides and sovereignty audits",
+    "domain": "https://rethinkthemachine.com",
+    "github": "https://github.com/phatmachine/cms.git",
+    "branch": "main"
+  },
+  "vps": {
+    "ip": "72.62.1.241",
+    "host": "srv1612559.hstgr.cloud",
+    "path": "/docker/rethinkthemachine",
+    "user": "root",
+    "docker_project": "rethinkthemachine",
+    "services": {
+      "payload": {
+        "port": 3000,
+        "container": "rethinkthemachine-payload-1"
+      },
+      "mongo": {
+        "port": 27017,
+        "container": "rethinkthemachine-mongo-1",
+        "replica_set": "rs0"
+      }
+    }
+  },
+  "tech_stack": {
+    "framework": "Next.js 16.2.6",
+    "cms": "Payload 3.86.0",
+    "database": "MongoDB 7",
+    "styling": "Tailwind CSS 4.1.18",
+    "package_manager": "pnpm"
+  },
+  "key_files": {
+    "exit_guide_template": "src/components/ExitGuide/",
+    "logo_logic": "src/components/ExitGuide/Subject.tsx",
+    "exit_guide_fields": "src/collections/Posts/exitGuideFields.ts",
+    "color_definitions": "src/blocks/DisciplineTiles/tones.ts",
+    "global_styles": "src/app/(frontend)/globals.css",
+    "tokens": "src/app/(frontend)/tokens.css",
+    "payload_config": "src/payload.config.ts",
+    "dockerfile": "Dockerfile",
+    "docker_compose": "docker-compose.yml"
+  },
+  "common_operations": {
+    "deploy": "./.vibe/scripts/deploy-vps.sh",
+    "local_dev": "pnpm dev",
+    "build": "pnpm build",
+    "start": "pnpm start",
+    "check_status": "ssh root@72.62.1.241 \"cd /docker/rethinkthemachine && docker compose ps\"",
+    "view_logs": "ssh root@72.62.1.241 \"cd /docker/rethinkthemachine && docker logs rethinkthemachine-payload-1 --tail 50\"",
+    "restart": "ssh root@72.62.1.241 \"cd /docker/rethinkthemachine && docker compose restart payload\""
+  },
+  "site_specific": {
+    "logo_width": {
+      "old_default": 160,
+      "new_default": 300,
+      "migration": "automatic_via_runtime_logic",
+      "component": "src/components/ExitGuide/Subject.tsx",
+      "field": "exitGuide.subject.logoWidth"
+    },
+    "color_system": {
+      "primary_yellow": "#FFE599",
+      "tiles": "DisciplineTiles",
+      "tokens_file": "src/app/(frontend)/tokens.css"
+    },
+    "content_types": {
+      "exit_guides": 17,
+      "standard_posts": "multiple",
+      "audits": "active",
+      "pages": "static"
+    }
+  },
+  "performance_tips": {
+    "fast_deploys": [
+      "Use single-command deploy script",
+      "Make small, focused changes",
+      "Docker layer caching reduces rebuild time",
+      "Avoid full rebuilds when possible"
+    ],
+    "development": [
+      "Use pnpm dev for hot reload",
+      "Test locally before deploying",
+      "Focus on specific components",
+      "Use local MongoDB for development"
+    ]
+  },
+  "emergency": {
+    "rollback": "git checkout HEAD~1 && deploy",
+    "backup": "docker exec mongo mongodump --gzip",
+    "restore": "docker exec mongo mongorestore --gzip --drop",
+    "health_check": "curl -sI https://rethinkthemachine.com/ | head -1"
+  }
+}

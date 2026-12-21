@@ -7,7 +7,7 @@ const SITE_URL =
 module.exports = {
   siteUrl: SITE_URL,
   generateRobotsTxt: true,
-  exclude: ['/admin/*', '/api/*', '/posts-sitemap.xml', '/pages-sitemap.xml', '/d', '/b'],
+  exclude: ['/admin/*', '/api/*', '/posts-sitemap.xml', '/pages-sitemap.xml'],
   robotsTxtOptions: {
     policies: [
       {

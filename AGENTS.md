@@ -1,0 +1,100 @@
+# Rethink The Machine — deployment runbook
+
+Production is rethinkthemachine.com: Payload 3 + Next.js + MongoDB, deployed on
+the Hostinger VPS. This file is the authoritative deploy/backup process. Follow
+it for every deployment of this site.
+
+## Architecture
+
+- **Local repo**: `C:\dev\rethink\rethinkthemachine` (this folder)
+- **GitHub**: `github.com/phatmachine/cms` (origin, branch `main`)
+- **VPS**: SSH alias `vps` (root@72.62.1.241, key auth). App checkout at
+  `/docker/rethinkthemachine`, a plain clone of the GitHub repo.
+- **Containers** (compose project `rethinkthemachine`, built on the VPS from
+  source, never pulled from a registry):
+  - `rethinkthemachine-payload-1` — the Next.js app, port 3000 internal only
+  - `rethinkthemachine-mongo-1` — MongoDB 7, replica set `rs0`, database name
+    `rethinkthemachine`, no public port (internal network only)
+- **Reverse proxy**: Traefik (container `traefik-5sny-traefik-1` on the external
+  `traefik-proxy` network) routes `rethinkthemachine.com` and
+  `www.rethinkthemachine.com` with Let's Encrypt certificates.
+- **Media uploads** persist in the `rethinkthemachine_media-uploads` Docker
+  volume mounted at `/app/media` in the app container.
+- **Compose files**: `docker-compose.yml` is local/dev (published ports
+  3000/27017). `docker-compose.prod.yml` is production (Traefik labels, media
+  volume, replica set, no public ports). Production always uses the prod file.
+  When adding a service or changing one, update both.
+- **Secrets** (`DATABASE_URI`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`,
+  `CRON_SECRET`, `PREVIEW_SECRET`) live in `/docker/rethinkthemachine/.env` on
+  the VPS only. Never commit them. Local dev needs none of them
+  (`src/getDatabaseUri.ts` starts an in-memory MongoDB when `DATABASE_URI` is
+  unset).
+- Other projects run on the same VPS (neworleanshotel, tradesafe, chat-ui).
+  Touch only `rethinkthemachine-*` containers and `/docker/rethinkthemachine`.
+
+## Deploy workflow: commit → backup → deploy
+
+1. **Local**: commit changes and push to `origin/main`.
+2. **VPS**: `ssh vps`, then:
+   ```bash
+   cd /docker/rethinkthemachine
+   bash scripts/deploy/deploy.sh
+   ```
+   The script does everything: `git pull --ff-only`, timestamped backup of the
+   database and media volume, image rebuild, `docker compose -f
+   docker-compose.prod.yml up -d`, and a health check against
+   https://rethinkthemachine.com/ (exit 0 only when the site responds).
+   - `deploy.sh --no-backup` skips the backup — for trivial fixes only.
+   - `deploy.sh somelabel` names the backup files (default `predeploy`).
+3. If the health check fails: `docker compose -f docker-compose.prod.yml logs
+   payload`. The backup taken by the script is the rollback point.
+
+## Rules
+
+- Deploy only from `main`, only fast-forward. Never force-push, never leave the
+  VPS checkout on another branch or dirty (`.env` is ignored by git and is the
+  only file allowed to differ).
+- Always let `deploy.sh` take its backup before rebuilding. Rebuilding or
+  reseeding without a fresh backup is the one mistake that has cost data here
+  before.
+- Content imports (`scripts/import-exit-guides.ts`, `npm run import:audits`) run
+  against the database they're pointed at. On the VPS, take a backup
+   (`bash scripts/deploy/backup.sh preimport`) before any import or migration
+   script.
+- Nothing on the VPS runs on a schedule: backups exist only when a deploy or
+   import creates them. Do not assume a recent backup exists.
+
+## Backups
+
+Location: `/root/backups` on the VPS.
+
+- `rethinkthemachine-<date>-<label>.archive.gz` — `mongodump --archive --gzip`
+  of the `rethinkthemachine` database
+- `rethinkthemachine-media-<date>-<label>.tar.gz` — tar of the media volume
+
+Restore the database with:
+```bash
+docker exec -i rethinkthemachine-mongo-1 mongorestore --archive --gzip --drop < <archive-file>
+```
+Restore media with:
+```bash
+docker run --rm -i -v rethinkthemachine_media-uploads:/data alpine:3 tar xzf - -C /data < <media-tar>
+```
+
+## Post-deploy verification
+
+```bash
+curl -sf https://rethinkthemachine.com/                       # site responds
+curl -sf https://rethinkthemachine.com/sitemap.xml | head     # static sitemap (next-sitemap)
+curl -sf https://rethinkthemachine.com/pages-sitemap.xml | head  # dynamic sitemap
+ssh vps "cd /docker/rethinkthemachine && git rev-parse --short HEAD"  # matches local main
+```
+
+## Known issues (from the 2026-12 security scan)
+
+- The seed data creates a real admin user with a known password
+  (`src/endpoints/seed/index.ts`) — never seed production.
+- `docker-compose.yml` defaults `PAYLOAD_SECRET` to a known string — the VPS
+  `.env` must always set a real one (it currently does).
+- `POST /next/seed` is reachable by any authenticated user and wipes content —
+  no role check.

@@ -105,6 +105,15 @@ Still open:
 - Dev `docker-compose.yml` publishes unauthenticated Mongo on host port
   27017 — local development convenience only; production has no public port.
 
+## Security audits
+
+Audit records live in `docs/security-audits/`, one file per audit: findings,
+severity, what was fixed and when, and what the next run should re-check. The
+latest is `docs/security-audits/2026-12-21.md` (depth scan at `fc61a8f`; fixes
+deployed at `65a40b2`). Read it before running a new scan, and add a new
+record when one completes. Raw scan artifacts (report.md/.html/.sarif) stay
+under `.sunfire/runs/`, which git ignores.
+
 ## User roles
 
 The `users` collection has a `role` field (`admin` | `editor`, default

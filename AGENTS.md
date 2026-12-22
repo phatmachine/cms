@@ -90,11 +90,33 @@ curl -sf https://rethinkthemachine.com/pages-sitemap.xml | head  # dynamic sitem
 ssh vps "cd /docker/rethinkthemachine && git rev-parse --short HEAD"  # matches local main
 ```
 
-## Known issues (from the 2026-12 security scan)
+## Known issues (from the 2026-12 security scan, .sunfire run 20261221-082359)
 
-- The seed data creates a real admin user with a known password
-  (`src/endpoints/seed/index.ts`) — never seed production.
-- `docker-compose.yml` defaults `PAYLOAD_SECRET` to a known string — the VPS
-  `.env` must always set a real one (it currently does).
-- `POST /next/seed` is reachable by any authenticated user and wipes content —
-  no role check.
+Fixed 2026-12-21 (role field + access hardening, commit follows fc61a8f..7e90c9f):
+- Seed data no longer creates a loggable demo admin (random password, `editor`
+  role); `POST /next/seed` requires the `admin` role; the `users` collection
+  restricts create/delete to admins, read/update to admins or the user's own
+  record, and only admins can assign the `role` field; the preview route
+  rejects protocol-relative `//host` redirect targets.
+
+Still open:
+- `docker-compose.yml` (dev) defaults `PAYLOAD_SECRET` to a known string —
+  always set a real one in any non-local `.env`; the VPS `.env` does.
+- Dev `docker-compose.yml` publishes unauthenticated Mongo on host port
+  27017 — local development convenience only; production has no public port.
+
+## User roles
+
+The `users` collection has a `role` field (`admin` | `editor`, default
+`editor`). Admin-only: viewing the admin panel, creating or deleting users,
+assigning roles, running `POST /next/seed`. When deploying the commit that
+introduced the role field, existing users must be migrated by hand first
+(they have no role, so they would lose admin access):
+
+```bash
+ssh vps "docker exec rethinkthemachine-mongo-1 mongosh --quiet rethinkthemachine \
+  --eval 'db.users.updateMany({ role: null }, { \$set: { role: \"admin\" } }); db.users.find({}, { email: 1, role: 1 }).forEach(printjson)'"
+```
+
+That migration was run once on 2026-12-21; it only needs re-running if a
+deploy ever restores the database from a backup older than that date.

@@ -1,6 +1,7 @@
 import type { CollectionSlug, Payload, PayloadRequest, File } from 'payload'
 import type { Media } from '@/payload-types'
 
+import { randomBytes } from 'crypto'
 import fs from 'fs'
 import path from 'path'
 
@@ -109,7 +110,10 @@ export const seed = async ({
       data: {
         name: 'Demo Author',
         email: 'demo-author@example.com',
-        password: 'password',
+        // Random per-run: a seeded demo account must never have a
+        // guessable password (the old hard-coded one was a real login).
+        password: randomBytes(24).toString('base64url'),
+        role: 'editor',
       },
     }),
     payload.create({

@@ -32,6 +32,12 @@ export async function GET(req: NextRequest): Promise<Response> {
     return new Response('This endpoint can only be used for relative previews', { status: 500 })
   }
 
+  // `//evil.com` starts with '/' but is a protocol-relative absolute URL,
+  // which would turn this endpoint into an open redirect.
+  if (path.startsWith('//')) {
+    return new Response('This endpoint can only be used for relative previews', { status: 500 })
+  }
+
   let user
 
   try {
